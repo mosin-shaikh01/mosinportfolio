@@ -1,0 +1,206 @@
+<?php
+/**
+ * Template tags: small output helpers used across templates.
+ *
+ * @package MosinPortfolio
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Return an inline SVG icon (24x24, stroke-based, currentColor).
+ *
+ * @param string $name  Icon name.
+ * @param string $class Optional extra class.
+ * @return string SVG markup, or an empty string for an unknown name.
+ */
+function mosinportfolio_get_icon( $name, $class = '' ) {
+	$paths = array(
+		'arrow-up-right' => '<path d="M7 17 17 7M8 7h9v9"/>',
+		'arrow-right'    => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'arrow-left'     => '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+		'arrow-up'       => '<path d="M12 19V5M6 11l6-6 6 6"/>',
+		'arrow-down'     => '<path d="M12 5v14M6 13l6 6 6-6"/>',
+		'sparkle'        => '<path d="M12 3c.6 5.4 3.6 8.4 9 9-5.4.6-8.4 3.6-9 9-.6-5.4-3.6-8.4-9-9 5.4-.6 8.4-3.6 9-9Z"/>',
+		'plus'           => '<path d="M12 5v14M5 12h14"/>',
+		'close'          => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'menu'           => '<path d="M4 8h16M4 16h16"/>',
+		'code'           => '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+		'palette'        => '<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.5-.8 1.5-1.6 0-1.3-1-1.6-1-2.9 0-1 .8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',
+		'rocket'         => '<path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.1 2.1 0 0 0-2.9-.1Z"/><path d="M12 15 9 12a22 22 0 0 1 2-4 13 13 0 0 1 11-6c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/>',
+		'chart'          => '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>',
+		'globe'          => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+		'mail'           => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+		'phone'          => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+		'sun'            => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+		'moon'           => '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
+		'check'          => '<path d="m5 12 5 5L20 7"/>',
+		'chevron-down'   => '<path d="m6 9 6 6 6-6"/>',
+		'search'         => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+		'link'           => '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+		'clock'          => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'map-pin'        => '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
+		// Social (simple stroke drawings that match the set above).
+		'linkedin'       => '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.25v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>',
+		'instagram'      => '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/>',
+		'x'              => '<path d="M4 4h4.5L20 20h-4.5L4 4ZM4 20l6.6-6.6M20 4l-6.6 6.6"/>',
+		'facebook'       => '<path d="M14 21v-7.5h3l.5-3.5H14V8.2c0-1 .4-1.7 1.8-1.7h1.8V3.4A21 21 0 0 0 15 3.2c-2.6 0-4.4 1.6-4.4 4.5V10H7.6v3.5h3V21"/>',
+		'github'         => '<path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+		'youtube'        => '<rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/>',
+		'dribbble'       => '<circle cx="12" cy="12" r="9"/><path d="M8.6 3.7c3.6 4.3 5.6 9.4 6.4 16.6M3.1 10.6c5.7.4 11.3-1 15.2-5M5.6 18.4c3.4-4.4 8.8-6 15.2-4.3"/>',
+		'behance'        => '<path d="M3 6h5a3 3 0 0 1 0 6H3V6Zm0 6h5.5a3 3 0 0 1 0 6H3v-6ZM15 7h5M14 14.5h7a3.5 3.5 0 1 0-1 2.5"/>',
+	);
+
+	if ( ! isset( $paths[ $name ] ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<svg class="icon icon-%1$s%2$s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%3$s</svg>',
+		esc_attr( $name ),
+		$class ? ' ' . esc_attr( $class ) : '',
+		$paths[ $name ] // Static, trusted markup.
+	);
+}
+
+/**
+ * Echo an inline SVG icon.
+ *
+ * @param string $name  Icon name.
+ * @param string $class Optional extra class.
+ */
+function mosinportfolio_icon( $name, $class = '' ) {
+	echo mosinportfolio_get_icon( $name, $class ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+}
+
+/**
+ * Build button markup (pill with rolling label, optional icon).
+ *
+ * @param string $label Visible text (plain text, escaped here).
+ * @param string $url   Link URL. Empty string renders a <button>.
+ * @param array  $args  {
+ *     Optional.
+ *
+ *     @type string $variant primary|gradient|outline|ghost. Default 'primary'.
+ *     @type string $size    sm|md|lg. Default 'md'.
+ *     @type string $icon    Icon name from mosinportfolio_get_icon(), or '' for none. Default ''.
+ *     @type string $class   Extra classes.
+ *     @type string $type    Button type when no URL. Default 'button'.
+ *     @type bool   $magnetic Add data-magnetic. Default false.
+ *     @type array  $attrs   Extra HTML attributes (name => value).
+ * }
+ * @return string
+ */
+function mosinportfolio_get_button( $label, $url = '', $args = array() ) {
+	$args = wp_parse_args(
+		$args,
+		array(
+			'variant'  => 'primary',
+			'size'     => 'md',
+			'icon'     => '',
+			'class'    => '',
+			'type'     => 'button',
+			'magnetic' => false,
+			'attrs'    => array(),
+		)
+	);
+
+	$classes = array( 'btn', 'btn--' . sanitize_html_class( $args['variant'] ) );
+	if ( 'md' !== $args['size'] ) {
+		$classes[] = 'btn--' . sanitize_html_class( $args['size'] );
+	}
+	if ( $args['class'] ) {
+		$classes[] = $args['class'];
+	}
+
+	$attrs          = (array) $args['attrs'];
+	$attrs['class'] = implode( ' ', $classes );
+	if ( $args['magnetic'] ) {
+		$attrs['data-magnetic'] = '';
+	}
+	if ( $url ) {
+		$tag          = 'a';
+		$attrs['href'] = esc_url( $url );
+	} else {
+		$tag           = 'button';
+		$attrs['type'] = in_array( $args['type'], array( 'button', 'submit', 'reset' ), true ) ? $args['type'] : 'button';
+	}
+
+	$attr_html = '';
+	foreach ( $attrs as $name => $value ) {
+		$attr_html .= '' === $value
+			? ' ' . esc_attr( $name )
+			: sprintf( ' %s="%s"', esc_attr( $name ), esc_attr( $value ) );
+	}
+
+	// Ghost buttons use an underline instead of the rolling label.
+	$data_text = 'ghost' === $args['variant'] ? '' : sprintf( ' data-text="%s"', esc_attr( $label ) );
+	$inner     = sprintf( '<span class="btn__label"><span class="btn__text"%s>%s</span></span>', $data_text, esc_html( $label ) );
+	if ( $args['icon'] ) {
+		$inner .= '<span class="btn__icon">' . mosinportfolio_get_icon( $args['icon'] ) . '</span>';
+	}
+
+	return sprintf( '<%1$s%2$s>%3$s</%1$s>', $tag, $attr_html, $inner );
+}
+
+/**
+ * Echo a button. See mosinportfolio_get_button().
+ *
+ * @param string $label Visible text.
+ * @param string $url   Link URL, or '' for a <button>.
+ * @param array  $args  Options.
+ */
+function mosinportfolio_button( $label, $url = '', $args = array() ) {
+	echo mosinportfolio_get_button( $label, $url, $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+}
+
+/**
+ * URL of a bundled brand image in assets/img/.
+ *
+ * @param string $variant 'mark' (blue -> teal, for light backgrounds), 'mark-dark'
+ *                        (with the amber tip, for dark backgrounds) or 'favicon'.
+ * @return string
+ */
+function mosinportfolio_logo_url( $variant = 'mark-dark' ) {
+	$files = array(
+		'mark'      => 'mark.svg',
+		'mark-dark' => 'mark-dark.svg',
+		'favicon'   => 'favicon.svg',
+	);
+	$file  = isset( $files[ $variant ] ) ? $files[ $variant ] : $files['mark-dark'];
+	return MOSINPORTFOLIO_URI . '/assets/img/' . $file;
+}
+
+/**
+ * Output the site logo: the Customizer logo if set, otherwise the bundled
+ * MS monogram plus the site name as live text (set in Bricolage Grotesque).
+ *
+ * @param string $class Extra class for the wrapper link.
+ * @param bool   $show_name Print the site name next to the mark. Default true.
+ */
+function mosinportfolio_site_logo( $class = '', $show_name = true ) {
+	$classes = trim( 'site-logo ' . $class );
+	$name    = get_bloginfo( 'name', 'display' );
+
+	if ( has_custom_logo() ) {
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		printf(
+			'<a href="%1$s" class="%2$s" rel="home">%3$s</a>',
+			esc_url( home_url( '/' ) ),
+			esc_attr( $classes ),
+			wp_get_attachment_image( $logo_id, 'full', false, array( 'alt' => $name ) )
+		);
+		return;
+	}
+
+	// Both marks are printed; components.css shows the one for the active theme (dark is the default).
+	printf(
+		'<a href="%1$s" class="%2$s" rel="home"%5$s><img class="site-logo__img site-logo__img--dark" src="%3$s" alt="" width="96" height="96"><img class="site-logo__img site-logo__img--light" src="%4$s" alt="" width="96" height="96">%6$s</a>',
+		esc_url( home_url( '/' ) ),
+		esc_attr( $classes ),
+		esc_url( mosinportfolio_logo_url( 'mark-dark' ) ),
+		esc_url( mosinportfolio_logo_url( 'mark' ) ),
+		$show_name ? '' : ' aria-label="' . esc_attr( $name ) . '"',
+		$show_name ? '<span class="site-logo__name">' . esc_html( $name ) . '</span>' : ''
+	);
+}

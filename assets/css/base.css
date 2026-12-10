@@ -1,0 +1,485 @@
+/**
+ * MosinPortfolio base: fonts, reset, typography, grain, focus, skip link, utilities.
+ *
+ * Depends on tokens.css.
+ */
+
+/* ---------- Self-hosted fonts (SIL OFL 1.1, see assets/fonts/OFL-*.txt) ---------- */
+@font-face {
+	font-family: "Bricolage Grotesque";
+	src: url("../fonts/bricolage-grotesque-variable.woff2") format("woff2");
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Figtree";
+	src: url("../fonts/figtree-variable.woff2") format("woff2");
+	font-weight: 300 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Figtree";
+	src: url("../fonts/figtree-variable-italic.woff2") format("woff2");
+	font-weight: 300 900;
+	font-style: italic;
+	font-display: swap;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+* {
+	margin: 0;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not(.lenis) {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	min-height: 100vh;
+	min-height: 100dvh;
+	background-color: var(--c-bg);
+	color: var(--c-text);
+	font-family: var(--font-body);
+	font-size: var(--fs-base);
+	font-weight: var(--fw-regular);
+	line-height: var(--lh-body);
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overflow-x: clip;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+img,
+video {
+	height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+button {
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+}
+
+:where(ul, ol)[role="list"],
+:where(ul, ol).list-reset {
+	list-style: none;
+	padding: 0;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+::selection {
+	background: var(--c-selection);
+	color: var(--c-text);
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+	font-family: var(--font-display);
+	font-weight: var(--fw-display);
+	line-height: var(--lh-heading);
+	letter-spacing: var(--ls-heading);
+	color: var(--c-text);
+	text-wrap: balance;
+	overflow-wrap: break-word;
+}
+
+h1,
+.h1 {
+	font-size: var(--fs-4xl);
+	font-weight: var(--fw-display-heavy);
+	line-height: var(--lh-tight);
+	letter-spacing: var(--ls-display);
+}
+
+h2,
+.h2 {
+	font-size: var(--fs-3xl);
+	line-height: 1;
+	letter-spacing: var(--ls-display);
+}
+
+h3,
+.h3 {
+	font-size: var(--fs-xl);
+}
+
+h4,
+.h4 {
+	font-size: var(--fs-lg);
+}
+
+h5,
+.h5 {
+	font-size: var(--fs-md);
+	letter-spacing: 0;
+}
+
+h6,
+.h6 {
+	font-size: var(--fs-base);
+	letter-spacing: 0;
+}
+
+.display {
+	font-family: var(--font-display);
+	font-size: var(--fs-display);
+	font-weight: var(--fw-display-heavy);
+	line-height: 0.9;
+	letter-spacing: var(--ls-display);
+}
+
+p,
+li,
+dd,
+blockquote,
+figcaption {
+	text-wrap: pretty;
+}
+
+p {
+	max-width: var(--measure);
+}
+
+.lede {
+	font-size: var(--fs-md);
+	line-height: var(--lh-snug);
+	color: var(--c-text-muted);
+	max-width: 52ch;
+}
+
+small,
+.text-sm {
+	font-size: var(--fs-sm);
+}
+
+.text-xs {
+	font-size: var(--fs-xs);
+}
+
+.text-muted {
+	color: var(--c-text-muted);
+}
+
+strong,
+b {
+	font-weight: var(--fw-semibold);
+}
+
+a {
+	color: var(--c-link);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	transition: color var(--dur-fast) var(--ease-out), text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+a:hover {
+	color: var(--c-link-hover);
+	text-decoration-color: currentColor;
+}
+
+blockquote {
+	border-left: 2px solid transparent;
+	border-image: var(--gradient-brand-diag) 1;
+	padding-left: var(--space-6);
+	font-size: var(--fs-md);
+	line-height: var(--lh-snug);
+}
+
+hr {
+	border: 0;
+	height: 1px;
+	background: var(--c-border);
+	margin-block: var(--space-12);
+}
+
+code,
+kbd,
+pre,
+samp {
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+
+:not(pre) > code {
+	background: var(--c-surface-3);
+	border: 1px solid var(--c-border);
+	border-radius: var(--radius-xs);
+	padding: 0.1em 0.35em;
+}
+
+pre {
+	background: var(--c-surface-1);
+	border: 1px solid var(--c-border);
+	border-radius: var(--radius-md);
+	padding: var(--space-6);
+	overflow-x: auto;
+}
+
+/* Flow spacing for long-form content (posts, pages). */
+.prose > * + * {
+	margin-block-start: var(--space-6);
+}
+
+.prose > :is(h2, h3, h4) {
+	margin-block-start: var(--space-12);
+}
+
+.prose :is(ul, ol) {
+	padding-left: 1.25em;
+}
+
+.prose li + li {
+	margin-top: var(--space-2);
+}
+
+.prose li::marker {
+	color: var(--c-accent);
+}
+
+/* ---------- Text effects ---------- */
+.text-gradient {
+	background: var(--gradient-brand-bright);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* On block elements, size the gradient to the text, not the row. */
+:is(p, h1, h2, h3, h4, h5, h6, div).text-gradient {
+	width: fit-content;
+}
+
+.text-outline {
+	color: transparent;
+	-webkit-text-stroke: 1px var(--c-stroke);
+}
+
+@supports not ((-webkit-text-stroke: 1px #fff)) {
+	.text-outline {
+		color: var(--c-surface-3);
+	}
+}
+
+/* ---------- Grain overlay ---------- */
+/* Add the class "has-grain" to <body> (from Phase 2 the theme does this). */
+.has-grain::after {
+	content: "";
+	position: fixed;
+	inset: -50%;
+	z-index: var(--z-grain);
+	pointer-events: none;
+	opacity: 0.07;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	background-size: 220px 220px;
+}
+
+[data-theme="light"] .has-grain::after {
+	opacity: 0.045;
+	filter: invert(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.has-grain::after {
+		animation: grain-shift 1.2s steps(6) infinite;
+	}
+}
+
+@keyframes grain-shift {
+	0% { transform: translate(0, 0); }
+	20% { transform: translate(-3%, 2%); }
+	40% { transform: translate(2%, -4%); }
+	60% { transform: translate(-4%, -1%); }
+	80% { transform: translate(3%, 3%); }
+	100% { transform: translate(0, 0); }
+}
+
+/* ---------- Focus ---------- */
+:focus {
+	outline: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--c-focus);
+	outline-offset: 3px;
+	border-radius: var(--radius-xs);
+}
+
+/* ---------- Accessibility helpers ---------- */
+.screen-reader-text,
+.sr-only {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus,
+.sr-only-focusable:focus {
+	clip-path: none;
+	height: auto;
+	width: auto;
+	margin: 0;
+	overflow: visible;
+}
+
+.skip-link {
+	position: fixed !important;
+	top: var(--space-4);
+	left: var(--space-4);
+	z-index: calc(var(--z-preloader) + 1);
+	padding: var(--space-3) var(--space-5) !important;
+	background: var(--c-text);
+	color: var(--c-bg) !important;
+	font-weight: var(--fw-semibold);
+	border-radius: var(--radius-pill);
+	text-decoration: none;
+}
+
+/* ---------- Layout primitives ---------- */
+.container {
+	width: min(100% - 2 * var(--gutter), var(--container));
+	margin-inline: auto;
+}
+
+.container--wide {
+	width: min(100% - 2 * var(--gutter), var(--container-wide));
+}
+
+.container--narrow {
+	width: min(100% - 2 * var(--gutter), var(--container-narrow));
+}
+
+.section {
+	position: relative;
+	padding-block: var(--section-y);
+}
+
+.stack > * + * {
+	margin-block-start: var(--stack-gap, var(--space-4));
+}
+
+.cluster {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--cluster-gap, var(--space-4));
+}
+
+.grid-auto {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+	gap: var(--grid-gap, var(--space-6));
+}
+
+/* ---------- WordPress core classes ---------- */
+.alignleft {
+	float: left;
+	margin: 0 var(--space-6) var(--space-4) 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 var(--space-4) var(--space-6);
+}
+
+.aligncenter {
+	display: block;
+	margin-inline: auto;
+}
+
+.wp-caption {
+	max-width: 100%;
+}
+
+.wp-caption-text,
+.gallery-caption,
+.wp-block-image figcaption,
+figcaption {
+	color: var(--c-text-subtle);
+	font-size: var(--fs-sm);
+	margin-top: var(--space-2);
+}
+
+/* Sticky posts and post-author comments are styled in blog.css (.post-card, .comment--author);
+   these hooks keep the core classes covered when a plugin outputs its own markup. */
+.sticky {
+	position: relative;
+}
+
+.bypostauthor > .comment-body {
+	border-left: 2px solid var(--c-blue);
+	padding-left: var(--space-4);
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

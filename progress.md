@@ -8,13 +8,14 @@
 - Plan: `C:\Users\admin\.claude\plans\now-i-want-to-functional-tulip-of-2435b5af-0f76-4dac-babe-10271dbff8e6.md`
 
 ## Current status
-- **Current phase:** Phase 0 done (2026-12-10). **Next:** Phase 1 (design system).
+- **Current phase:** Phase 1 done (2026-12-10). **Next:** Phase 2 (layout shell + motion).
 - MosinPortfolio theme is active (checked 2026-12-10).
 - Active plugins: ACF (free) 6.8.13, Contact Form 7 6.2.6, Classic Editor 1.7.0. Akismet and Hello Dolly are installed but inactive.
 
 ## Next steps (start here)
-- [x] **User:** activate MosinPortfolio under Appearance → Themes (done).
-- [ ] **Phase 1:** first show the user 3–4 accent palettes and font pairings and let them choose. The logo is blue → teal, close to the STT cyan/blue, so offer options that match the logo and options that set it apart. Then build the design system (see the phase list).
+- [ ] **Phase 2:** copy the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency and rename them. Build `header.php` and `footer.php` using `mosinportfolio_site_logo()`. Add `layout.css`, `motion.css` and the light/dark toggle (the tokens already define `[data-theme="light"]`).
+- [ ] When `header.php`/`footer.php` exist, switch `page-templates/template-styleguide.php` from its own document shell to `get_header()` / `get_footer()`.
+- Styleguide page: http://localhost/mosinportfolio/styleguide/ (page ID 8, published on the local site only, noindex). Use it to check every phase's styling.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -31,7 +32,7 @@
   - [x] `C:\xampp\htdocs\mosinportfolio\CLAUDE.md` points new sessions to this file
   - [x] git init, remote `origin` → github.com/mosin-shaikh01/mosinportfolio, push `main`
   - [x] Activate the theme in wp-admin (user)
-- [ ] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons redrawn by hand from the `design/` reference PNG (do not trace or ship the watermarked raster); styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
+- [x] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons redrawn by hand from the `design/` reference PNG (do not trace or ship the watermarked raster); styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
 - [ ] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
 - [ ] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
 - [ ] **Phase 4: Home page.** Hero, about snippet, skills marquee, featured projects (horizontal pin), experience timeline (scrub line), services, testimonials, latest posts, contact CTA
@@ -42,7 +43,9 @@
 
 ## Design direction
 - Bold dark with heavy GSAP scroll motion, a personal style that must not look like the STT/webagency site.
-- Accent palette and fonts: to be chosen in Phase 1.
+- Palette B, "teal + amber": ground `#0C1114` (teal-tinted near-black), teal `#2DD4BF`, amber `#F5A524`, the logo's blue `#4C7DFF` for glows and the logo only. Text on teal, amber and the gradient is dark (`--c-on-brand: #0C1114`). The primary button is amber and fills with teal on hover. The light theme swaps text accents to `#0F766E` / `#B45309` (AA on white).
+- Fonts: Bricolage Grotesque (display, weight 200–800) + Figtree (body, 300–900, with italic). Self-hosted variable woff2 files, Latin subset, from Fontsource, with OFL licenses in `assets/fonts/`.
+- Logo: `assets/img/mark.svg` (blue → teal, for light grounds) and `mark-dark.svg` (blue → teal → amber tip, for dark grounds). Both are a single 11-unit stroke on a 96×96 viewBox, drawn by hand. The site name is live text beside the mark, not part of the SVG. `favicon.svg` puts the dark mark on a rounded `#0C1114` square. The PNGs (`favicon-32`, `apple-touch-icon` 180, `site-icon-512`) were rendered from it with headless Edge and PHP GD.
 - Motion must respect `prefers-reduced-motion`, and all content must be visible without JS.
 
 ## Decisions log
@@ -52,3 +55,6 @@
 - 2026-12-10: ACF free (numbered fields, no repeaters), vanilla CSS/JS with no build step, Customizer for global settings.
 - 2026-12-10: versioning starts at 1.0.0.
 - 2026-12-10: setup check: theme active, Classic Editor in use, logo exists only as one watermarked reference PNG, so the SVG gets redrawn in Phase 1. Optional third accent: the amber tip on the dark logo.
+- 2026-12-10: Phase 1 picks: palette B (teal + amber) and Bricolage Grotesque + Figtree. A and C/D were the alternatives (logo blue → teal with Space Grotesk + DM Sans; lime/Unbounded; coral/Fraunces).
+- 2026-12-10: base.css, components.css and template-tags.php were copied from webagency and renamed (cyan → teal, violet → amber tokens). tokens.css is new. Radii are a little tighter than webagency's. Contact info and CTA helpers wait for Phase 3 (they need the Customizer).
+- Known issue: `.text-outline` with Bricolage shows faint inner lines where the variable font's contours overlap. Avoid outlined text in large headings, or switch it to Figtree, when Phase 4 uses it.

@@ -19,6 +19,7 @@ define( 'MOSINPORTFOLIO_URI', get_template_directory_uri() );
 $mosinportfolio_includes = array(
 	'setup',
 	'enqueue',
+	'template-tags',
 );
 
 foreach ( $mosinportfolio_includes as $mosinportfolio_file ) {

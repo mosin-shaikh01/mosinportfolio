@@ -53,3 +53,32 @@ function mosinportfolio_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'mosinportfolio_enqueue_assets' );
+
+/**
+ * Preload the two variable fonts used above the fold.
+ */
+function mosinportfolio_preload_fonts() {
+	$fonts = array( 'bricolage-grotesque-variable.woff2', 'figtree-variable.woff2' );
+	foreach ( $fonts as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+			esc_url( MOSINPORTFOLIO_URI . '/assets/fonts/' . $font )
+		);
+	}
+}
+add_action( 'wp_head', 'mosinportfolio_preload_fonts', 1 );
+
+/**
+ * Theme favicon, used only until a Site Icon is set in the Customizer.
+ */
+function mosinportfolio_fallback_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$img = MOSINPORTFOLIO_URI . '/assets/img/';
+	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $img . 'favicon.svg' ) );
+	printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( $img . 'favicon-32.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img . 'apple-touch-icon.png' ) );
+	echo '<meta name="theme-color" content="#0c1114">' . "\n";
+}
+add_action( 'wp_head', 'mosinportfolio_fallback_favicon', 2 );
