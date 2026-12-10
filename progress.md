@@ -3,16 +3,17 @@
 - Repo: https://github.com/mosin-shaikh01/mosinportfolio (public, branch `main`)
 - Local: http://localhost/mosinportfolio (WP 7.2, DB `mosinportfolio`, table prefix `ms_`, admin user `Dev-admin`)
 - Theme path: `C:\xampp\htdocs\mosinportfolio\wp-content\themes\mosinportfolio` (this folder is the git repo)
-- Brand assets (outside the repo): `C:\xampp\htdocs\mosinportfolio\design\` contains the "MS" monogram logo (light + dark versions, blue → teal gradient)
+- Brand assets (outside the repo): `C:\xampp\htdocs\mosinportfolio\design\` holds one 1024×1024 PNG (`Gemini_Generated_Image_bbr7uabbr7uabbr7.png`) showing the "MS" monogram's light and dark versions side by side (blue → teal gradient; the dark version's S ends in orange/amber). There is no SVG or separate file yet, and the image carries a Gemini sparkle watermark in the bottom-right corner, so use it as a reference only and never ship it.
 - Code source (read-only): the webagency theme at `C:\xampp\htdocs\stt\wp-content\themes\webagency`. Copy from it and rename; **never edit it**.
 - Plan: `C:\Users\admin\.claude\plans\now-i-want-to-functional-tulip-of-2435b5af-0f76-4dac-babe-10271dbff8e6.md`
 
 ## Current status
 - **Current phase:** Phase 0 done (2026-12-10). **Next:** Phase 1 (design system).
-- Plugins installed by the user: ACF (free) and Contact Form 7.
+- MosinPortfolio theme is active (checked 2026-12-10).
+- Active plugins: ACF (free) 6.8.13, Contact Form 7 6.2.6, Classic Editor 1.7.0. Akismet and Hello Dolly are installed but inactive.
 
 ## Next steps (start here)
-- [ ] **User:** activate MosinPortfolio under Appearance → Themes (Ipsum is active now).
+- [x] **User:** activate MosinPortfolio under Appearance → Themes (done).
 - [ ] **Phase 1:** first show the user 3–4 accent palettes and font pairings and let them choose. The logo is blue → teal, close to the STT cyan/blue, so offer options that match the logo and options that set it apart. Then build the design system (see the phase list).
 
 ## Session rules (every phase)
@@ -29,8 +30,8 @@
   - [x] `.gitignore`, `.gitattributes` (LF), README, progress.md
   - [x] `C:\xampp\htdocs\mosinportfolio\CLAUDE.md` points new sessions to this file
   - [x] git init, remote `origin` → github.com/mosin-shaikh01/mosinportfolio, push `main`
-  - [ ] Activate the theme in wp-admin (user)
-- [ ] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons from `design/`; styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
+  - [x] Activate the theme in wp-admin (user)
+- [ ] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons redrawn by hand from the `design/` reference PNG (do not trace or ship the watermarked raster); styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
 - [ ] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
 - [ ] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
 - [ ] **Phase 4: Home page.** Hero, about snippet, skills marquee, featured projects (horizontal pin), experience timeline (scrub line), services, testimonials, latest posts, contact CTA
@@ -50,3 +51,4 @@
 - 2026-12-10: sections are hero + about/bio, projects/case studies, experience timeline + services, blog, contact.
 - 2026-12-10: ACF free (numbered fields, no repeaters), vanilla CSS/JS with no build step, Customizer for global settings.
 - 2026-12-10: versioning starts at 1.0.0.
+- 2026-12-10: setup check: theme active, Classic Editor in use, logo exists only as one watermarked reference PNG, so the SVG gets redrawn in Phase 1. Optional third accent: the amber tip on the dark logo.
