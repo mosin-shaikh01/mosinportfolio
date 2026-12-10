@@ -1,0 +1,52 @@
+# MosinPortfolio Theme: Progress
+
+- Repo: https://github.com/mosin-shaikh01/mosinportfolio (public, branch `main`)
+- Local: http://localhost/mosinportfolio (WP 7.2, DB `mosinportfolio`, table prefix `ms_`, admin user `Dev-admin`)
+- Theme path: `C:\xampp\htdocs\mosinportfolio\wp-content\themes\mosinportfolio` (this folder is the git repo)
+- Brand assets (outside the repo): `C:\xampp\htdocs\mosinportfolio\design\` contains the "MS" monogram logo (light + dark versions, blue → teal gradient)
+- Code source (read-only): the webagency theme at `C:\xampp\htdocs\stt\wp-content\themes\webagency`. Copy from it and rename; **never edit it**.
+- Plan: `C:\Users\admin\.claude\plans\now-i-want-to-functional-tulip-of-2435b5af-0f76-4dac-babe-10271dbff8e6.md`
+
+## Current status
+- **Current phase:** Phase 0 done (2026-12-10). **Next:** Phase 1 (design system).
+- Plugins installed by the user: ACF (free) and Contact Form 7.
+
+## Next steps (start here)
+- [ ] **User:** activate MosinPortfolio under Appearance → Themes (Ipsum is active now).
+- [ ] **Phase 1:** first show the user 3–4 accent palettes and font pairings and let them choose. The logo is blue → teal, close to the STT cyan/blue, so offer options that match the logo and options that set it apart. Then build the design system (see the phase list).
+
+## Session rules (every phase)
+1. Read this file first, then run `git pull`.
+2. Do **only** the current phase.
+3. At the end: run `php -l` on changed PHP files, check the site loads, update this file (status, checkboxes, decisions, next steps), commit and `git push`.
+4. Run PHP with `C:\xampp\php\php.exe`. WP-CLI: `php C:\tools\wp-cli\wp-cli.phar` (run it from the install root).
+5. Do not touch the webagency theme or the stt site.
+6. Prefix everything with `mosinportfolio_` / `MOSINPORTFOLIO_`, and use the text domain `mosinportfolio`. When code is copied from webagency, `grep -ri webagency --exclude=progress.md` must return nothing.
+
+## Phases
+- [x] **Phase 0: Repo and scaffolding**
+  - [x] `style.css` header, `functions.php` (loads `/inc`), `inc/setup.php`, `inc/enqueue.php`, placeholder `index.php`
+  - [x] `.gitignore`, `.gitattributes` (LF), README, progress.md
+  - [x] `C:\xampp\htdocs\mosinportfolio\CLAUDE.md` points new sessions to this file
+  - [x] git init, remote `origin` → github.com/mosin-shaikh01/mosinportfolio, push `main`
+  - [ ] Activate the theme in wp-admin (user)
+- [ ] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons from `design/`; styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
+- [ ] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
+- [ ] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
+- [ ] **Phase 4: Home page.** Hero, about snippet, skills marquee, featured projects (horizontal pin), experience timeline (scrub line), services, testimonials, latest posts, contact CTA
+- [ ] **Phase 5: Projects.** Archive with Flip filter, single case study, next project
+- [ ] **Phase 6: About + Experience + Contact.** About template (story, skills, timeline, education, CV), contact template (CF7, details, socials, FAQ)
+- [ ] **Phase 7: Blog.** `home.php`, archive, search, single, comments, 404, page
+- [ ] **Phase 8: QA and release.** `php -l`, WP-CLI render with ACF on and off, browser sweep, keyboard, Lighthouse, Theme Check, screenshot, `.pot`, README/readme.txt, tag `v1.0.0`
+
+## Design direction
+- Bold dark with heavy GSAP scroll motion, a personal style that must not look like the STT/webagency site.
+- Accent palette and fonts: to be chosen in Phase 1.
+- Motion must respect `prefers-reduced-motion`, and all content must be visible without JS.
+
+## Decisions log
+- 2026-12-10: separate WP install at `htdocs/mosinportfolio`. Classic theme, slug/text domain `mosinportfolio`, and the repo is the theme folder only.
+- 2026-12-10: copy webagency's engine (vendor, motion/main JS, ACF helpers, nav walker, SEO, CF7, blog helpers) and rename it; give the theme a new design.
+- 2026-12-10: sections are hero + about/bio, projects/case studies, experience timeline + services, blog, contact.
+- 2026-12-10: ACF free (numbered fields, no repeaters), vanilla CSS/JS with no build step, Customizer for global settings.
+- 2026-12-10: versioning starts at 1.0.0.

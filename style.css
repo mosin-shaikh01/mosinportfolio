@@ -1,0 +1,23 @@
+/*
+Theme Name:        MosinPortfolio
+Theme URI:         https://github.com/mosin-shaikh01/mosinportfolio
+Author:            Mosin Shaikh
+Author URI:        https://www.linkedin.com/in/mosin-shaikh01s/
+Description:       A bold, dark, motion-rich classic WordPress theme for Mosin Shaikh's personal portfolio. Smooth scroll, GSAP-powered reveals, projects and case studies, an experience timeline, services, blog and contact, with ACF-editable sections.
+Version:           1.0.0
+Requires at least: 6.5
+Tested up to:      7.2
+Requires PHP:      8.0
+License:           GNU General Public License v2 or later
+License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain:       mosinportfolio
+Tags:              one-column, custom-logo, custom-menu, featured-images, portfolio, translation-ready
+
+MosinPortfolio WordPress Theme, Copyright (C) 2026 Mosin Shaikh.
+MosinPortfolio is distributed under the terms of the GNU GPL v2 or later.
+*/
+
+/*
+ * Real styles live in assets/css/ and are enqueued from inc/enqueue.php.
+ * This file holds the theme header only.
+ */
