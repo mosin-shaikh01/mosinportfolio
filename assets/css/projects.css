@@ -1,72 +1,11 @@
 /**
- * MosinPortfolio projects: page head, filter, project card and grid (archive
+ * MosinPortfolio projects: filter, project card and grid (archive
  * and "More projects"), and the single case study.
  *
  * Loaded after sections.css (it reuses .home-cases__head / __title and the
- * quote card from there) and before motion.css.
+ * quote card from there) and pages.css (.page-head, .section--flush-top), and
+ * before motion.css.
  */
-
-/* =========================================================
-   Shared
-   ========================================================= */
-.section--flush-top {
-	padding-top: 0;
-}
-
-/* =========================================================
-   Page head: eyebrow, huge title, rule, intro + meta
-   ========================================================= */
-.page-head {
-	padding-bottom: var(--space-16);
-}
-
-.page-head__title {
-	margin-top: var(--space-5);
-	font-size: clamp(3rem, 1.2rem + 7.5vw, 9rem);
-	font-weight: var(--fw-display-heavy);
-	line-height: 0.9;
-	letter-spacing: var(--ls-display);
-	text-transform: uppercase;
-}
-
-.page-head__foot {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: end;
-	justify-content: space-between;
-	gap: var(--space-6) var(--space-12);
-	margin-top: var(--space-10);
-	padding-top: var(--space-8);
-	border-top: 1px solid var(--c-border-strong);
-}
-
-.page-head__intro {
-	max-width: 46ch;
-	margin: 0;
-	color: var(--c-text);
-	font-size: var(--fs-md);
-	line-height: var(--lh-snug);
-}
-
-.page-head__meta {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--space-3);
-	margin: 0;
-	color: var(--c-text-muted);
-	font-size: var(--fs-xs);
-	font-weight: var(--fw-semibold);
-	letter-spacing: var(--ls-eyebrow);
-	text-transform: uppercase;
-	font-variant-numeric: tabular-nums;
-}
-
-.page-head__dot {
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-	background: var(--c-amber);
-}
 
 /* =========================================================
    Filter

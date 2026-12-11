@@ -38,7 +38,7 @@ function mosinportfolio_enqueue_style( $handle, $relative, $deps = array() ) {
  */
 function mosinportfolio_enqueue_assets() {
 	// CSS layers, loaded in order (files are added in later phases).
-	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'projects', 'motion' );
+	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'pages', 'projects', 'motion' );
 	$prev   = array();
 	foreach ( $styles as $name ) {
 		$handle = 'mosinportfolio-' . $name;

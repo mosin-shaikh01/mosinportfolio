@@ -1,0 +1,165 @@
+{
+	"key": "group_mosinportfolio_about_page",
+	"title": "About page",
+	"fields": [
+		{
+			"key": "field_mp_about_title",
+			"label": "Page title",
+			"name": "about_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "The huge heading. Empty: “About me”.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_about_story_title",
+			"label": "Story heading",
+			"name": "about_story_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave empty for the default. Wrap words in *asterisks* to colour them.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_about_intro",
+			"label": "Intro",
+			"name": "about_intro",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One or two sentences under the title. The page content above is the story.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"rows": 3,
+			"new_lines": ""
+		},
+		{
+			"key": "field_mp_about_skills_title",
+			"label": "Skills heading",
+			"name": "about_skills_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave empty for the default. Wrap words in *asterisks* to colour them.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_about_skills_text",
+			"label": "Skills intro",
+			"name": "about_skills_text",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_about_work_title",
+			"label": "Experience heading",
+			"name": "about_work_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave empty for the default. Wrap words in *asterisks* to colour them.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_about_edu_title",
+			"label": "Education heading",
+			"name": "about_edu_title",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Leave empty for the default. Wrap words in *asterisks* to colour them.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "page_template",
+				"operator": "==",
+				"value": "page-templates/template-about.php"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "Texts for the About template. Skills, experience and education come from their own screens.",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

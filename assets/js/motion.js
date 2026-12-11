@@ -26,6 +26,8 @@
  *                                                       and dims as the next one covers it
  *   data-clip="up|down|left|right"                      image frame wipes open (clip-path);
  *                                                       its <img> settles from a zoom
+ *   data-grow                                           bar grows from the left (scaleX)
+ *                                                       when it scrolls into view
  *
  * Public API: window.mosinportfolio.lenis, .ready (Promise) and the
  * 'mosinportfolio:ready' event on document.
@@ -560,6 +562,22 @@
 	}
 
 	/*
+	 * [data-grow]: a bar (e.g. a skill level) grows from 0 to its CSS width once
+	 * it scrolls into view. Without JS or with reduced motion it is simply full.
+	 */
+	function initGrow() {
+		gsap.utils.toArray('[data-grow]').forEach(function (el) {
+			gsap.fromTo(el, { scaleX: 0 }, {
+				scaleX: 1,
+				duration: 1.4,
+				ease: 'expo.out',
+				clearProps: 'transform',
+				scrollTrigger: { trigger: el, start: 'top 92%', once: true }
+			});
+		});
+	}
+
+	/*
 	 * [data-stack]: a list of sticky cards (CSS position:sticky, >= 48em). While
 	 * the next item slides over a card, that card scales down a little and dims,
 	 * so the cards read as a pile. The last card stays as it is.
@@ -620,6 +638,7 @@
 			safe('reveals', initReveals);
 			safe('clips', initClips);
 			safe('scrub-lines', initScrubLines);
+			safe('grow', initGrow);
 			safe('stacks', initStacks);
 			safe('splits', initSplits);
 			safe('parallax', initParallax);
