@@ -18,7 +18,7 @@ $mosinportfolio_cv    = mosinportfolio_cv();
 ?>
 <section class="section home-about" id="home-about" aria-labelledby="home-about-title">
 	<div class="container container--wide home-about__grid">
-		<p class="eyebrow eyebrow--num home-about__eyebrow" data-reveal><?php mosinportfolio_home_eyebrow( __( 'About me', 'mosinportfolio' ) ); ?></p>
+		<p class="eyebrow eyebrow--num home-about__eyebrow" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'About me', 'mosinportfolio' ) ); ?></p>
 
 		<h2 class="home-about__title" id="home-about-title" data-split="lines">
 			<?php echo mosinportfolio_accent_text( $mosinportfolio_title, 'home-about__accent' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>

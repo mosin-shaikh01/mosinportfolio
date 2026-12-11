@@ -1,6 +1,7 @@
 /**
  * MosinPortfolio sections: the home page and the cards it shares with
- * later templates (project card, post card, timeline).
+ * other templates (case cards, post card, timeline). The project card and the
+ * project pages are in projects.css.
  *
  * Depends on tokens.css, base.css, layout.css and components.css. Loaded after
  * components.css and before motion.css (inc/enqueue.php).
@@ -736,119 +737,6 @@
 	.case-stack {
 		gap: var(--space-16);
 	}
-}
-
-/* ---------- Project card ---------- */
-.project-card {
-	--accent: var(--c-teal);
-
-	display: grid;
-	gap: var(--space-5);
-}
-
-.project-card__media {
-	position: relative;
-	display: block;
-	aspect-ratio: 16 / 10;
-	overflow: hidden;
-	border: 1px solid var(--c-border);
-	border-radius: var(--radius-lg);
-	background: var(--c-surface-2);
-}
-
-/* Accent wash that rises on hover. */
-.project-card__media::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(to top, color-mix(in srgb, var(--accent) 35%, transparent), transparent 55%);
-	opacity: 0;
-	transition: opacity var(--dur-slow) var(--ease-out);
-}
-
-.project-card__media img,
-.project-card__placeholder {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	transition: transform var(--dur-slower) var(--ease-out);
-}
-
-.project-card__placeholder {
-	background: var(--gradient-warm);
-	opacity: 0.4;
-}
-
-.project-card:hover .project-card__media img {
-	transform: scale(1.05);
-}
-
-.project-card:hover .project-card__media::after {
-	opacity: 1;
-}
-
-.project-card__num {
-	position: absolute;
-	top: var(--space-5);
-	left: var(--space-6);
-	z-index: 1;
-	color: transparent;
-	font-family: "Bricolage Outline", var(--font-display);
-	font-size: var(--fs-3xl);
-	font-weight: 800;
-	line-height: 1;
-	-webkit-text-stroke: 1px rgb(255 255 255 / 0.75);
-}
-
-.project-card__year {
-	position: absolute;
-	top: var(--space-5);
-	right: var(--space-5);
-	z-index: 1;
-	padding: 0.35em 0.8em;
-	border-radius: var(--radius-pill);
-	background: rgb(12 17 20 / 0.6);
-	backdrop-filter: blur(8px);
-	-webkit-backdrop-filter: blur(8px);
-	color: #f1f5f4;
-	font-size: var(--fs-xs);
-	font-weight: var(--fw-semibold);
-}
-
-.project-card__body {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: flex-start;
-	justify-content: space-between;
-	gap: var(--space-4) var(--space-8);
-}
-
-.project-card__copy {
-	flex: 1 1 18rem;
-}
-
-.project-card__title {
-	font-size: var(--fs-xl);
-}
-
-.project-card__title a {
-	color: inherit;
-	text-decoration: none;
-	background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 2px no-repeat;
-	transition: background-size var(--dur-slow) var(--ease-out);
-}
-
-.project-card__title a:hover,
-.project-card__title a:focus-visible {
-	background-size: 100% 2px;
-}
-
-.project-card__text {
-	margin: var(--space-2) 0 0;
-	color: var(--c-text-muted);
-	font-size: var(--fs-sm);
-	max-width: 44ch;
 }
 
 /* =========================================================

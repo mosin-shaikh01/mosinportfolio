@@ -142,7 +142,7 @@ function mosinportfolio_accent_text( $text, $class = 'text-gradient' ) {
  *
  * @param string $label Eyebrow text.
  */
-function mosinportfolio_home_eyebrow( $label ) {
+function mosinportfolio_numbered_eyebrow( $label ) {
 	static $n = 0;
 	++$n;
 	printf(

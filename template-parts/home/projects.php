@@ -28,7 +28,7 @@ $mosinportfolio_archive = get_post_type_archive_link( 'project' );
 	<div class="container">
 		<div class="home-cases__head">
 			<div class="home-cases__heading">
-				<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Featured work', 'mosinportfolio' ) ); ?></p>
+				<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'Featured work', 'mosinportfolio' ) ); ?></p>
 				<h2 class="home-cases__title" id="home-projects-title" data-split="chars"><?php esc_html_e( 'Case studies', 'mosinportfolio' ); ?></h2>
 			</div>
 			<?php if ( $mosinportfolio_archive ) : ?>
@@ -52,7 +52,7 @@ $mosinportfolio_archive = get_post_type_archive_link( 'project' );
 			foreach ( $mosinportfolio_projects as $mosinportfolio_n => $mosinportfolio_project ) :
 				$mosinportfolio_m     = mosinportfolio_project_meta( $mosinportfolio_project );
 				$mosinportfolio_text  = '' !== $mosinportfolio_m['tagline'] ? $mosinportfolio_m['tagline'] : wp_trim_words( get_the_excerpt( $mosinportfolio_project ), 28 );
-				$mosinportfolio_cats  = array_filter( array_merge( array_slice( wp_list_pluck( $mosinportfolio_m['types'], 'name' ), 0, 1 ), array_slice( $mosinportfolio_m['stack'], 0, 1 ) ) );
+				$mosinportfolio_cats  = mosinportfolio_project_cats( $mosinportfolio_m );
 				$mosinportfolio_link  = get_permalink( $mosinportfolio_project );
 				$mosinportfolio_style = '--i:' . (int) $mosinportfolio_n . ( $mosinportfolio_m['accent'] ? ';--accent:' . $mosinportfolio_m['accent'] : '' );
 				?>

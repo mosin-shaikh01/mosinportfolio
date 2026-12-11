@@ -317,7 +317,9 @@ button.tag:hover {
 }
 
 .tag.is-active,
-.tag[aria-pressed="true"] {
+.tag.is-active:hover,
+.tag[aria-pressed="true"],
+.tag[aria-pressed="true"]:hover {
 	background: var(--c-text);
 	border-color: var(--c-text);
 	color: var(--c-bg);

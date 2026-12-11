@@ -20,7 +20,7 @@ $mosinportfolio_about = mosinportfolio_page_url( 'about' );
 	<div class="container container--wide home-experience__grid">
 		<div class="home-experience__head">
 			<div class="section-head">
-				<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Experience', 'mosinportfolio' ) ); ?></p>
+				<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'Experience', 'mosinportfolio' ) ); ?></p>
 				<h2 class="section-head__title" id="home-experience-title" data-split>
 					<?php echo mosinportfolio_accent_text( __( 'Where I’ve *been building*', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 				</h2>

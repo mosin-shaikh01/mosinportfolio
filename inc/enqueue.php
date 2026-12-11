@@ -38,7 +38,7 @@ function mosinportfolio_enqueue_style( $handle, $relative, $deps = array() ) {
  */
 function mosinportfolio_enqueue_assets() {
 	// CSS layers, loaded in order (files are added in later phases).
-	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'motion' );
+	$styles = array( 'tokens', 'base', 'layout', 'components', 'sections', 'projects', 'motion' );
 	$prev   = array();
 	foreach ( $styles as $name ) {
 		$handle = 'mosinportfolio-' . $name;
@@ -58,7 +58,7 @@ function mosinportfolio_enqueue_assets() {
 	wp_register_script( 'gsap', $vendor . 'gsap/gsap.min.js', array(), '3.15.1', $defer );
 	wp_register_script( 'gsap-scrolltrigger', $vendor . 'gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', $defer );
 	wp_register_script( 'gsap-splittext', $vendor . 'gsap/SplitText.min.js', array( 'gsap' ), '3.15.1', $defer );
-	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // For the project filter (Phase 5).
+	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // The project filter.
 	wp_register_script( 'lenis', $vendor . 'lenis/lenis.min.js', array(), '1.3.30', $defer );
 
 	wp_enqueue_style( 'lenis' );
@@ -72,6 +72,17 @@ function mosinportfolio_enqueue_assets() {
 		mosinportfolio_asset_version( 'assets/js/motion.js' ),
 		$defer
 	);
+
+	// Project archive and type pages: filter the grid in place (GSAP Flip).
+	if ( is_post_type_archive( 'project' ) || is_tax( 'project_type' ) ) {
+		wp_enqueue_script(
+			'mosinportfolio-project-filter',
+			MOSINPORTFOLIO_URI . '/assets/js/project-filter.js',
+			array( 'gsap', 'gsap-flip', 'mosinportfolio-motion' ),
+			mosinportfolio_asset_version( 'assets/js/project-filter.js' ),
+			$defer
+		);
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

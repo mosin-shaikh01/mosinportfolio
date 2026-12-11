@@ -16,7 +16,7 @@ if ( ! $mosinportfolio_quotes ) {
 <section class="section home-testimonials" id="home-testimonials" aria-labelledby="home-testimonials-title">
 	<div class="container container--wide">
 		<div class="section-head section-head--center">
-			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Kind words', 'mosinportfolio' ) ); ?></p>
+			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'Kind words', 'mosinportfolio' ) ); ?></p>
 			<h2 class="section-head__title" id="home-testimonials-title" data-split>
 				<?php echo mosinportfolio_accent_text( __( 'What clients *say*', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			</h2>

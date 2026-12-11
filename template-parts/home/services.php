@@ -16,7 +16,7 @@ if ( ! $mosinportfolio_services ) {
 	<span class="glow glow--brand home-services__glow" aria-hidden="true"></span>
 	<div class="container container--wide">
 		<div class="section-head section-head--split">
-			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Services', 'mosinportfolio' ) ); ?></p>
+			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'Services', 'mosinportfolio' ) ); ?></p>
 			<h2 class="section-head__title" id="home-services-title" data-split>
 				<?php echo mosinportfolio_accent_text( __( 'How I can *help*', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			</h2>

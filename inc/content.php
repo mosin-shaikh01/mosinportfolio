@@ -98,6 +98,44 @@ function mosinportfolio_project_meta( $post = null ) {
 }
 
 /**
+ * Short category line for a project: its first project type and its first skill,
+ * e.g. array( 'WooCommerce', 'GSAP' ). Shown as "WooCommerce · GSAP".
+ *
+ * @param array|int|WP_Post|null $meta Result of mosinportfolio_project_meta(), or a project.
+ * @return string[]
+ */
+function mosinportfolio_project_cats( $meta = null ) {
+	if ( ! is_array( $meta ) ) {
+		$meta = mosinportfolio_project_meta( $meta );
+	}
+	return array_values(
+		array_filter(
+			array_merge(
+				array_slice( wp_list_pluck( $meta['types'], 'name' ), 0, 1 ),
+				array_slice( $meta['stack'], 0, 1 )
+			)
+		)
+	);
+}
+
+/**
+ * First and last "Year" across the given projects (0 when none is set).
+ *
+ * @param WP_Post[] $projects Projects.
+ * @return int[] array( first, last ).
+ */
+function mosinportfolio_project_year_range( $projects ) {
+	$years = array();
+	foreach ( $projects as $project ) {
+		$year = (int) mosinportfolio_field( 'project_year', $project );
+		if ( $year ) {
+			$years[] = $year;
+		}
+	}
+	return $years ? array( min( $years ), max( $years ) ) : array( 0, 0 );
+}
+
+/**
  * The project's headline numbers (up to three).
  *
  * @param int|WP_Post|null $post Project.

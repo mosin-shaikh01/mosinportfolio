@@ -24,7 +24,7 @@ $mosinportfolio_blog = mosinportfolio_blog_url();
 <section class="section home-posts" id="home-posts" aria-labelledby="home-posts-title">
 	<div class="container container--wide">
 		<div class="section-head section-head--split">
-			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Journal', 'mosinportfolio' ) ); ?></p>
+			<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_numbered_eyebrow( __( 'Journal', 'mosinportfolio' ) ); ?></p>
 			<h2 class="section-head__title" id="home-posts-title" data-split>
 				<?php echo mosinportfolio_accent_text( __( 'Notes from the *workbench*', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			</h2>

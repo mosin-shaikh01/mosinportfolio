@@ -1,0 +1,544 @@
+/**
+ * MosinPortfolio projects: page head, filter, project card and grid (archive
+ * and "More projects"), and the single case study.
+ *
+ * Loaded after sections.css (it reuses .home-cases__head / __title and the
+ * quote card from there) and before motion.css.
+ */
+
+/* =========================================================
+   Shared
+   ========================================================= */
+.section--flush-top {
+	padding-top: 0;
+}
+
+/* =========================================================
+   Page head: eyebrow, huge title, rule, intro + meta
+   ========================================================= */
+.page-head {
+	padding-bottom: var(--space-16);
+}
+
+.page-head__title {
+	margin-top: var(--space-5);
+	font-size: clamp(3rem, 1.2rem + 7.5vw, 9rem);
+	font-weight: var(--fw-display-heavy);
+	line-height: 0.9;
+	letter-spacing: var(--ls-display);
+	text-transform: uppercase;
+}
+
+.page-head__foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--space-6) var(--space-12);
+	margin-top: var(--space-10);
+	padding-top: var(--space-8);
+	border-top: 1px solid var(--c-border-strong);
+}
+
+.page-head__intro {
+	max-width: 46ch;
+	margin: 0;
+	color: var(--c-text);
+	font-size: var(--fs-md);
+	line-height: var(--lh-snug);
+}
+
+.page-head__meta {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+	margin: 0;
+	color: var(--c-text-muted);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+}
+
+.page-head__dot {
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--c-amber);
+}
+
+/* =========================================================
+   Filter
+   ========================================================= */
+.project-filter {
+	margin-top: var(--space-8);
+}
+
+.project-filter__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+
+.project-filter__link {
+	min-height: 2.75rem;
+	padding-inline: 1.15em;
+	font-size: var(--fs-sm);
+}
+
+.project-filter__count {
+	color: var(--c-text-subtle);
+	font-size: 0.85em;
+	font-variant-numeric: tabular-nums;
+}
+
+.project-filter__link.is-active .project-filter__count {
+	color: inherit;
+	opacity: 0.7;
+}
+
+/* =========================================================
+   Project grid + card
+   ========================================================= */
+.project-grid {
+	display: grid;
+	gap: var(--space-16) var(--space-6);
+}
+
+@media (min-width: 48em) {
+	.project-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.project-grid__item[hidden] {
+	display: none;
+}
+
+.project-card {
+	--accent: var(--c-teal);
+
+	position: relative;
+	display: grid;
+	gap: var(--space-5);
+}
+
+.project-card__media {
+	position: relative;
+	aspect-ratio: 5 / 4;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--c-surface-2);
+}
+
+/* Accent wash that rises on hover. */
+.project-card__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, color-mix(in srgb, var(--accent) 32%, transparent), transparent 55%);
+	opacity: 0;
+	transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.project-card__media img,
+.project-card__placeholder {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform var(--dur-slower) var(--ease-out);
+}
+
+.project-card__placeholder {
+	background: var(--gradient-warm);
+	opacity: 0.4;
+}
+
+.project-card__badge {
+	position: absolute;
+	top: var(--space-5);
+	right: var(--space-5);
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 50%;
+	background: var(--c-amber);
+	color: var(--c-on-brand);
+	transition: transform var(--dur-slow) var(--ease-spring), background-color var(--dur-base) var(--ease-out);
+}
+
+.project-card__badge svg {
+	width: 1.125rem;
+	height: 1.125rem;
+}
+
+.project-card:hover .project-card__media img {
+	transform: scale(1.05);
+}
+
+.project-card:hover .project-card__media::after {
+	opacity: 1;
+}
+
+.project-card:hover .project-card__badge {
+	background: var(--c-teal);
+	transform: rotate(45deg) scale(1.08);
+}
+
+.project-card__body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--space-2) var(--space-4);
+}
+
+.project-card__title {
+	font-size: var(--fs-xl);
+	font-weight: var(--fw-display-heavy);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+.project-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The whole card opens the project. */
+.project-card__title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+
+.project-card__title a:focus-visible {
+	outline: none;
+}
+
+.project-card:has(.project-card__title a:focus-visible) .project-card__media {
+	outline: 2px solid var(--c-focus);
+	outline-offset: 4px;
+}
+
+.project-card__year {
+	padding: 0.35em 0.9em;
+	border: 1px solid var(--c-border-strong);
+	border-radius: var(--radius-pill);
+	color: var(--c-text);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	font-variant-numeric: tabular-nums;
+}
+
+.project-card__cats {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: var(--c-teal-400);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+}
+
+/* =========================================================
+   Case study: hero
+   ========================================================= */
+.case-hero {
+	padding-bottom: var(--space-12);
+}
+
+.case-hero__back {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: 2.75rem;
+	color: var(--c-text);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.case-hero__back svg {
+	width: 1rem;
+	height: 1rem;
+	transition: transform var(--dur-base) var(--ease-out);
+}
+
+.case-hero__back:hover {
+	color: var(--c-teal-400);
+}
+
+.case-hero__back:hover svg {
+	transform: translateX(-4px);
+}
+
+.case-hero__cats {
+	margin: var(--space-6) 0 0;
+	color: var(--c-teal-400);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+}
+
+.case-hero__title {
+	margin-top: var(--space-4);
+	font-size: clamp(3rem, 1.2rem + 7vw, 8.5rem);
+	font-weight: var(--fw-display-heavy);
+	line-height: 0.9;
+	letter-spacing: var(--ls-display);
+	text-transform: uppercase;
+	text-wrap: balance;
+}
+
+.case-hero__lead {
+	max-width: 50ch;
+	margin: var(--space-8) 0 0;
+	font-size: var(--fs-md);
+	line-height: var(--lh-snug);
+}
+
+.case-hero__details {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: end;
+	justify-content: space-between;
+	gap: var(--space-8);
+	margin-top: var(--space-10);
+	padding-top: var(--space-8);
+	border-top: 1px solid var(--c-border-strong);
+}
+
+.case-details {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+	gap: var(--space-6) var(--space-10);
+	flex: 1 1 36rem;
+	margin: 0;
+}
+
+.case-details__item {
+	display: grid;
+	gap: var(--space-2);
+	align-content: start;
+}
+
+.case-details dt {
+	color: var(--c-text-subtle);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+}
+
+.case-details dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--fs-md);
+	font-weight: var(--fw-display);
+	line-height: 1.2;
+}
+
+.case-hero__links {
+	gap: var(--space-3);
+}
+
+/* Cover */
+.case-cover {
+	margin: 0;
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	border-radius: var(--radius-xl);
+	background: var(--c-surface-2);
+}
+
+.case-cover__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Numbers */
+.case-stats {
+	padding-bottom: 0;
+}
+
+.case-stats__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: var(--space-8);
+}
+
+.case-stats__item {
+	padding-top: var(--space-6);
+	border-top: 2px solid var(--accent, var(--c-teal));
+}
+
+.case-stats__item .stat__value {
+	font-size: var(--fs-4xl);
+}
+
+/* =========================================================
+   Case study: story (sticky label | challenge, approach, result)
+   ========================================================= */
+.case-story__grid {
+	display: grid;
+	gap: var(--space-10);
+}
+
+.case-story__sticky {
+	display: grid;
+	gap: var(--space-4);
+	justify-items: start;
+}
+
+.case-story__label {
+	max-width: 14ch;
+	font-size: var(--fs-xl);
+	font-weight: var(--fw-display-heavy);
+	line-height: 1.05;
+	text-transform: uppercase;
+}
+
+.case-story__stack {
+	display: grid;
+	gap: var(--space-3);
+	margin-top: var(--space-4);
+}
+
+.case-story__stack-title {
+	margin: 0;
+	color: var(--c-text-subtle);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: var(--ls-eyebrow);
+	text-transform: uppercase;
+}
+
+.case-story__body {
+	display: grid;
+	gap: var(--space-12);
+	min-width: 0;
+}
+
+.case-story__block {
+	display: grid;
+	gap: var(--space-5);
+}
+
+.case-story__heading {
+	font-size: var(--fs-2xl);
+	font-weight: var(--fw-display-heavy);
+	line-height: 1;
+	text-transform: uppercase;
+}
+
+.case-story__text,
+.case-story__intro {
+	color: var(--c-text-muted);
+	font-size: var(--fs-md);
+	max-width: none;
+}
+
+.case-story__text h3,
+.case-story__text h4 {
+	color: var(--c-text);
+	text-transform: uppercase;
+}
+
+@media (min-width: 60em) {
+	.case-story__grid {
+		grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.6fr);
+		gap: var(--space-16);
+		align-items: start;
+	}
+
+	.case-story__sticky {
+		position: sticky;
+		top: calc(var(--header-h) + var(--space-8));
+	}
+}
+
+/* =========================================================
+   Case study: gallery
+   ========================================================= */
+.case-gallery__grid {
+	display: grid;
+	gap: var(--space-6);
+}
+
+@media (min-width: 48em) {
+	.case-gallery__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+
+	/* Odd count: the first image runs full width. */
+	.case-gallery__grid.is-odd .case-gallery__item:first-child {
+		grid-column: 1 / -1;
+	}
+
+	/* A small offset between the two columns, like a contact sheet. */
+	.case-gallery__item:nth-child(even) {
+		margin-top: var(--space-6);
+	}
+
+	.case-gallery__grid.is-odd .case-gallery__item:nth-child(even) {
+		margin-top: 0;
+	}
+
+	.case-gallery__grid.is-odd .case-gallery__item:nth-child(odd):not(:first-child) {
+		margin-top: var(--space-6);
+	}
+}
+
+.case-gallery__frame {
+	margin: 0;
+	overflow: hidden;
+	border-radius: var(--radius-lg);
+	background: var(--c-surface-2);
+}
+
+.case-gallery__frame img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.case-gallery__caption {
+	padding: var(--space-3) var(--space-4);
+	color: var(--c-text-muted);
+	font-size: var(--fs-sm);
+}
+
+/* Quote */
+.case-quote__card {
+	padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+}
+
+.case-quote__card:hover {
+	transform: none;
+}
+
+.case-quote__card .quote-card__text {
+	max-width: 34ch;
+	font-size: var(--fs-2xl);
+	line-height: 1.15;
+}
+
+.case-quote__card .quote-card__text p {
+	margin: 0;
+}
+
+/* More projects */
+.case-more {
+	border-top: 1px solid var(--c-border);
+}
