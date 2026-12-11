@@ -20,6 +20,8 @@ $mosinportfolio_includes = array(
 	'setup',
 	'enqueue',
 	'template-tags',
+	'walker-nav',
+	'widgets',
 );
 
 foreach ( $mosinportfolio_includes as $mosinportfolio_file ) {

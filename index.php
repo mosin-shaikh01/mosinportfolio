@@ -2,39 +2,41 @@
 /**
  * Fallback template.
  *
- * Phase 0 placeholder: header/footer partials arrive in Phase 2.
+ * Real templates for the blog, archives and pages arrive in Phase 7.
  *
  * @package MosinPortfolio
  */
 
 defined( 'ABSPATH' ) || exit;
+
+get_header();
 ?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php wp_head(); ?>
-</head>
-<body <?php body_class(); ?> style="background:#07080c;color:#f5f5f7;font-family:system-ui,sans-serif;">
-<?php wp_body_open(); ?>
-<main id="main" style="max-width:960px;margin:0 auto;padding:4rem 1rem;">
-	<h1><?php bloginfo( 'name' ); ?></h1>
-	<?php if ( have_posts() ) : ?>
-		<?php
-		while ( have_posts() ) :
-			the_post();
-			?>
-			<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-				<h2><a href="<?php the_permalink(); ?>" style="color:inherit;"><?php the_title(); ?></a></h2>
-				<?php the_excerpt(); ?>
-			</article>
-		<?php endwhile; ?>
-		<?php the_posts_pagination(); ?>
-	<?php else : ?>
-		<p><?php esc_html_e( 'Nothing found.', 'mosinportfolio' ); ?></p>
-	<?php endif; ?>
+
+<main id="main" class="site-main">
+	<section class="section">
+		<div class="container stack" style="--stack-gap: var(--space-10);">
+			<h1 class="h2"><?php echo is_singular() ? esc_html( get_the_title() ) : esc_html( wp_get_document_title() ); ?></h1>
+			<?php if ( have_posts() ) : ?>
+				<?php
+				while ( have_posts() ) :
+					the_post();
+					?>
+					<article id="post-<?php the_ID(); ?>" <?php post_class( 'stack' ); ?>>
+						<?php if ( is_singular() ) : ?>
+							<div class="prose"><?php the_content(); ?></div>
+						<?php else : ?>
+							<h2 class="h4"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+							<?php the_excerpt(); ?>
+						<?php endif; ?>
+					</article>
+				<?php endwhile; ?>
+				<?php the_posts_pagination(); ?>
+			<?php else : ?>
+				<p><?php esc_html_e( 'Nothing found.', 'mosinportfolio' ); ?></p>
+			<?php endif; ?>
+		</div>
+	</section>
 </main>
-<?php wp_footer(); ?>
-</body>
-</html>
+
+<?php
+get_footer();

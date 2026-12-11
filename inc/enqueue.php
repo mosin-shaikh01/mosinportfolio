@@ -48,6 +48,31 @@ function mosinportfolio_enqueue_assets() {
 		}
 	}
 
+	// Vendored libraries (see assets/vendor/README.md for versions and licences).
+	$vendor = MOSINPORTFOLIO_URI . '/assets/vendor/';
+	$defer  = array(
+		'in_footer' => true,
+		'strategy'  => 'defer',
+	);
+	wp_register_style( 'lenis', $vendor . 'lenis/lenis.css', array(), '1.3.30' );
+	wp_register_script( 'gsap', $vendor . 'gsap/gsap.min.js', array(), '3.15.1', $defer );
+	wp_register_script( 'gsap-scrolltrigger', $vendor . 'gsap/ScrollTrigger.min.js', array( 'gsap' ), '3.15.1', $defer );
+	wp_register_script( 'gsap-splittext', $vendor . 'gsap/SplitText.min.js', array( 'gsap' ), '3.15.1', $defer );
+	wp_register_script( 'gsap-flip', $vendor . 'gsap/Flip.min.js', array( 'gsap' ), '3.15.1', $defer ); // For the project filter (Phase 5).
+	wp_register_script( 'lenis', $vendor . 'lenis/lenis.min.js', array(), '1.3.30', $defer );
+
+	wp_enqueue_style( 'lenis' );
+
+	// main.js has no dependencies, so navigation works even if the motion stack fails.
+	wp_enqueue_script( 'mosinportfolio-main', MOSINPORTFOLIO_URI . '/assets/js/main.js', array(), mosinportfolio_asset_version( 'assets/js/main.js' ), $defer );
+	wp_enqueue_script(
+		'mosinportfolio-motion',
+		MOSINPORTFOLIO_URI . '/assets/js/motion.js',
+		array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'lenis' ),
+		mosinportfolio_asset_version( 'assets/js/motion.js' ),
+		$defer
+	);
+
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
 	}
@@ -55,7 +80,7 @@ function mosinportfolio_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'mosinportfolio_enqueue_assets' );
 
 /**
- * Preload the two variable fonts used above the fold.
+ * Preload the fonts used above the fold.
  */
 function mosinportfolio_preload_fonts() {
 	$fonts = array( 'bricolage-grotesque-variable.woff2', 'figtree-variable.woff2' );
@@ -69,9 +94,11 @@ function mosinportfolio_preload_fonts() {
 add_action( 'wp_head', 'mosinportfolio_preload_fonts', 1 );
 
 /**
- * Theme favicon, used only until a Site Icon is set in the Customizer.
+ * Browser UI colour (main.js swaps it with the theme), plus the theme favicon
+ * until a Site Icon is set in the Customizer.
  */
-function mosinportfolio_fallback_favicon() {
+function mosinportfolio_head_icons() {
+	echo '<meta name="theme-color" content="#0c1114" data-theme-color>' . "\n";
 	if ( has_site_icon() ) {
 		return;
 	}
@@ -79,6 +106,41 @@ function mosinportfolio_fallback_favicon() {
 	printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( $img . 'favicon.svg' ) );
 	printf( '<link rel="icon" href="%s" sizes="32x32" type="image/png">' . "\n", esc_url( $img . 'favicon-32.png' ) );
 	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img . 'apple-touch-icon.png' ) );
-	echo '<meta name="theme-color" content="#0c1114">' . "\n";
 }
-add_action( 'wp_head', 'mosinportfolio_fallback_favicon', 2 );
+add_action( 'wp_head', 'mosinportfolio_head_icons', 2 );
+
+/**
+ * Inline boot script, printed first in <head> so states apply before paint.
+ *
+ * Swaps no-js for has-js and, unless the visitor prefers reduced motion, adds
+ * motion-ok (CSS may then hide [data-reveal] / [data-split] until motion.js shows
+ * them). It sets data-theme="light" on <html> when the visitor chose the light
+ * theme (localStorage "mp-theme"; dark is the default), so there is no flash.
+ * If motion.js has not added motion-ready after 4s (blocked or failed), motion-ok
+ * is removed again so all content is visible.
+ */
+function mosinportfolio_boot_script() {
+	?>
+<script>
+(function(d,w){var h=d.documentElement;
+h.classList.remove('no-js');h.classList.add('has-js');
+try{if(w.localStorage.getItem('mp-theme')==='light'){h.setAttribute('data-theme','light');}}catch(e){}
+if(!(w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches)){h.classList.add('motion-ok');}
+w.setTimeout(function(){if(!h.classList.contains('motion-ready')){h.classList.remove('motion-ok');}},4000);
+})(document,window);
+</script>
+	<?php
+}
+add_action( 'wp_head', 'mosinportfolio_boot_script', 0 );
+
+/**
+ * Body classes: the subtle grain overlay (base.css).
+ *
+ * @param string[] $classes Body classes.
+ * @return string[]
+ */
+function mosinportfolio_body_classes( $classes ) {
+	$classes[] = 'has-grain';
+	return $classes;
+}
+add_filter( 'body_class', 'mosinportfolio_body_classes' );

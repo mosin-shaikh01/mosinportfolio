@@ -5,8 +5,7 @@
  * Preview of every design token and component in the MosinPortfolio design system.
  * Assign it to a private or draft page, e.g. "Styleguide".
  *
- * Phase 1: prints its own minimal document shell. From Phase 2 it switches to
- * get_header() / get_footer(), so it also previews the layout shell and motion hooks.
+ * Uses the theme header and footer, so it also previews the layout shell and motion hooks.
  *
  * @package MosinPortfolio
  */
@@ -52,17 +51,14 @@ $mosinportfolio_services = array(
 	array( 'globe', __( 'E-commerce', 'mosinportfolio' ), __( 'Sample card copy: WooCommerce stores with clean checkout flows.', 'mosinportfolio' ) ),
 );
 
-// Keep the styleguide out of search engines.
+// Keep the styleguide out of search engines and add its page-only styles.
 add_filter( 'wp_robots', 'wp_robots_no_robots' );
-?>
-<!doctype html>
-<html <?php language_attributes(); ?>>
-<head>
-	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<?php wp_head(); ?>
+add_action(
+	'wp_head',
+	static function () {
+		?>
 	<style>
-		.sg-nav { position: sticky; top: 0; z-index: calc(var(--z-header) - 1); backdrop-filter: blur(12px); background: var(--c-header-bg); border-bottom: 1px solid var(--c-border); }
+		.sg-nav { position: sticky; top: var(--header-h); z-index: calc(var(--z-header) - 1); backdrop-filter: blur(12px); background: var(--c-header-bg); border-bottom: 1px solid var(--c-border); }
 		.sg-nav .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-6); min-height: 4.5rem; padding-block: var(--space-3); }
 		.sg-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: var(--fs-xs); }
 		.sg-nav a { color: var(--c-text-muted); text-decoration: none; }
@@ -85,16 +81,18 @@ add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		.sg-scale { display: grid; gap: var(--space-2); }
 		.sg-spacer { height: 1rem; background: var(--gradient-brand); border-radius: 2px; }
 	</style>
-</head>
-<body <?php body_class( 'has-grain' ); ?>>
-<?php wp_body_open(); ?>
-<a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'mosinportfolio' ); ?></a>
+		<?php
+	}
+);
+
+get_header();
+?>
 
 <main id="main" class="site-main">
 
 <nav class="sg-nav" aria-label="<?php esc_attr_e( 'Styleguide sections', 'mosinportfolio' ); ?>">
 	<div class="container">
-		<?php mosinportfolio_site_logo(); ?>
+		<span class="sg-label"><?php esc_html_e( 'Styleguide', 'mosinportfolio' ); ?></span>
 		<ul class="list-reset">
 			<li><a href="#brand"><?php esc_html_e( 'Brand', 'mosinportfolio' ); ?></a></li>
 			<li><a href="#colour"><?php esc_html_e( 'Colour', 'mosinportfolio' ); ?></a></li>
@@ -112,10 +110,10 @@ add_filter( 'wp_robots', 'wp_robots_no_robots' );
 		<span class="glow glow--amber glow--float" style="top:-20%;right:-10%;"></span>
 		<span class="glow glow--teal glow--float" style="bottom:-30%;left:-15%;animation-delay:-6s;"></span>
 		<div class="container stack" style="--stack-gap: var(--space-8);">
-			<span class="eyebrow"><?php esc_html_e( 'Design system v1', 'mosinportfolio' ); ?></span>
-			<h1 class="display"><?php esc_html_e( 'Selected', 'mosinportfolio' ); ?> <span class="text-gradient"><?php esc_html_e( 'work.', 'mosinportfolio' ); ?></span></h1>
-			<p class="lede"><?php esc_html_e( 'Tokens, type, colour and components for the MosinPortfolio theme. Everything on this page is built from tokens.css.', 'mosinportfolio' ); ?></p>
-			<div class="cluster">
+			<span class="eyebrow" data-reveal><?php esc_html_e( 'Design system v1', 'mosinportfolio' ); ?></span>
+			<h1 class="display" data-split="chars"><?php esc_html_e( 'Selected', 'mosinportfolio' ); ?> <span class="text-gradient"><?php esc_html_e( 'work.', 'mosinportfolio' ); ?></span></h1>
+			<p class="lede" data-reveal data-reveal-delay="0.2"><?php esc_html_e( 'Tokens, type, colour and components for the MosinPortfolio theme. Everything on this page is built from tokens.css.', 'mosinportfolio' ); ?></p>
+			<div class="cluster" data-reveal="stagger">
 				<?php
 				mosinportfolio_button( __( 'View projects', 'mosinportfolio' ), '#cards', array( 'size' => 'lg', 'icon' => 'arrow-up-right', 'magnetic' => true ) );
 				mosinportfolio_button( __( 'Get in touch', 'mosinportfolio' ), '#forms', array( 'variant' => 'outline', 'size' => 'lg' ) );
@@ -279,7 +277,7 @@ add_filter( 'wp_robots', 'wp_robots_no_robots' );
 					<?php mosinportfolio_button( __( 'All services', 'mosinportfolio' ), '#cards', array( 'variant' => 'outline', 'size' => 'sm', 'icon' => 'arrow-up-right' ) ); ?>
 				</div>
 			</div>
-			<div class="sg-cols-4">
+			<div class="sg-cols-4" data-reveal="stagger">
 				<?php foreach ( $mosinportfolio_services as $mosinportfolio_i => $mosinportfolio_service ) : ?>
 					<article class="card card--glow">
 						<div class="cluster" style="justify-content:space-between;">
@@ -400,6 +398,5 @@ add_filter( 'wp_robots', 'wp_robots_no_robots' );
 
 </main>
 
-<?php wp_footer(); ?>
-</body>
-</html>
+<?php
+get_footer();

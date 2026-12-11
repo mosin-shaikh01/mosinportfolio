@@ -204,3 +204,96 @@ function mosinportfolio_site_logo( $class = '', $show_name = true ) {
 		$show_name ? '<span class="site-logo__name">' . esc_html( $name ) . '</span>' : ''
 	);
 }
+
+/**
+ * Contact details shown in the header, full-screen menu and footer.
+ *
+ * Read from theme mods (the Customizer controls arrive in Phase 3). Empty values
+ * are not shown. Filter with 'mosinportfolio_contact_info'.
+ *
+ * @return array{email:string,phone:string}
+ */
+function mosinportfolio_contact_info() {
+	return apply_filters(
+		'mosinportfolio_contact_info',
+		array(
+			'email' => sanitize_email( (string) get_theme_mod( 'mosinportfolio_email', '' ) ),
+			'phone' => (string) get_theme_mod( 'mosinportfolio_phone', '' ),
+		)
+	);
+}
+
+/**
+ * The main call to action (header pill, menu and footer).
+ *
+ * URL order: theme mod URL, the page with the slug "contact", then /contact/.
+ * Filter with 'mosinportfolio_cta'.
+ *
+ * @return array{label:string,url:string}
+ */
+function mosinportfolio_cta() {
+	$label = trim( (string) get_theme_mod( 'mosinportfolio_cta_label', '' ) );
+	$url   = (string) get_theme_mod( 'mosinportfolio_cta_url', '' );
+
+	if ( ! $url ) {
+		$contact = get_page_by_path( 'contact' );
+		$url     = $contact ? get_permalink( $contact ) : home_url( '/contact/' );
+	}
+
+	return apply_filters(
+		'mosinportfolio_cta',
+		array(
+			'label' => '' !== $label ? $label : __( 'Let’s talk', 'mosinportfolio' ),
+			'url'   => $url,
+		)
+	);
+}
+
+/**
+ * Availability badge text, or an empty string when the badge is switched off.
+ *
+ * Filter with 'mosinportfolio_availability'.
+ *
+ * @return string
+ */
+function mosinportfolio_availability() {
+	$on    = (bool) get_theme_mod( 'mosinportfolio_available', true );
+	$label = trim( (string) get_theme_mod( 'mosinportfolio_available_label', '' ) );
+	$text  = $on ? ( '' !== $label ? $label : __( 'Available for work', 'mosinportfolio' ) ) : '';
+	return (string) apply_filters( 'mosinportfolio_availability', $text );
+}
+
+/**
+ * Echo the pulsing availability badge, if switched on.
+ *
+ * @param string $class Extra class.
+ */
+function mosinportfolio_availability_badge( $class = '' ) {
+	$text = mosinportfolio_availability();
+	if ( '' === $text ) {
+		return;
+	}
+	printf(
+		'<span class="status-badge%1$s"><span class="status-badge__dot" aria-hidden="true"></span>%2$s</span>',
+		$class ? ' ' . esc_attr( $class ) : '',
+		esc_html( $text )
+	);
+}
+
+/**
+ * Echo the main call to action as a round arrow button joined to an amber pill.
+ *
+ * @param string $size  sm|md|lg.
+ * @param string $class Extra class on the wrapper.
+ */
+function mosinportfolio_cta_pair( $size = 'md', $class = '' ) {
+	$cta = mosinportfolio_cta();
+	printf(
+		'<a class="cta-pair cta-pair--%1$s%2$s" href="%3$s" data-magnetic><span class="cta-pair__orb" aria-hidden="true">%4$s</span><span class="cta-pair__label">%5$s</span></a>',
+		esc_attr( $size ),
+		$class ? ' ' . esc_attr( $class ) : '',
+		esc_url( $cta['url'] ),
+		mosinportfolio_get_icon( 'arrow-right' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
+		esc_html( $cta['label'] )
+	);
+}

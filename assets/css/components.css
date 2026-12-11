@@ -883,6 +883,7 @@ textarea {
 .site-logo {
 	display: inline-flex;
 	align-items: center;
+	min-height: 2.75rem;
 	gap: var(--space-3);
 	color: var(--c-text);
 	text-decoration: none;
@@ -915,6 +916,139 @@ textarea {
 
 [data-theme="light"] .site-logo__img--light {
 	display: inline;
+}
+
+/* =========================================================
+   Status badge ("Available for work", pulsing teal dot)
+   ========================================================= */
+.status-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 2rem;
+	padding: 0 var(--space-4);
+	border: 1px solid color-mix(in srgb, var(--c-teal-400) 35%, transparent);
+	border-radius: var(--radius-pill);
+	background: color-mix(in srgb, var(--c-teal) 8%, transparent);
+	color: var(--c-teal-400);
+	font-size: var(--fs-xs);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.status-badge__dot {
+	position: relative;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: 50%;
+	background: var(--c-teal-400);
+}
+
+.status-badge__dot::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: inherit;
+	animation: status-ping 2s var(--ease-out) infinite;
+}
+
+@keyframes status-ping {
+	0% { transform: scale(1); opacity: 0.7; }
+	80%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.status-badge__dot::after {
+		animation: none;
+	}
+}
+
+/* =========================================================
+   CTA pair: round arrow button joined to an amber pill
+   ========================================================= */
+.cta-pair {
+	--pair-h: 3.25rem;
+
+	display: inline-flex;
+	align-items: center;
+	color: var(--c-on-brand);
+	font-size: var(--fs-sm);
+	font-weight: var(--fw-semibold);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.cta-pair--sm {
+	--pair-h: 2.75rem;
+	font-size: var(--fs-xs);
+}
+
+.cta-pair--lg {
+	--pair-h: 3.75rem;
+	font-size: var(--fs-base);
+}
+
+.cta-pair__orb,
+.cta-pair__label {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: var(--pair-h);
+	border-radius: var(--radius-pill);
+	transition:
+		background-color var(--dur-base) var(--ease-out),
+		color var(--dur-base) var(--ease-out),
+		border-color var(--dur-base) var(--ease-out),
+		transform var(--dur-slow) var(--ease-out);
+}
+
+.cta-pair__orb {
+	width: var(--pair-h);
+	border: 1px solid color-mix(in srgb, var(--c-amber-400) 55%, transparent);
+	color: var(--c-amber-400);
+}
+
+.cta-pair__orb .icon {
+	width: 1.1em;
+	height: 1.1em;
+	transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.cta-pair__label {
+	padding-inline: 1.5em;
+	background: var(--c-amber);
+}
+
+.cta-pair:hover {
+	color: var(--c-on-brand);
+}
+
+.cta-pair:hover .cta-pair__orb {
+	background: var(--c-amber);
+	border-color: var(--c-amber);
+	color: var(--c-on-brand);
+}
+
+.cta-pair:hover .cta-pair__orb .icon {
+	transform: rotate(-45deg);
+}
+
+.cta-pair:hover .cta-pair__label {
+	background: var(--c-teal);
+}
+
+.cta-pair:focus-visible {
+	outline: none;
+}
+
+.cta-pair:focus-visible .cta-pair__label {
+	outline: 2px solid var(--c-focus);
+	outline-offset: 3px;
 }
 
 /* =========================================================

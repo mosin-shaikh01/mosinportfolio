@@ -8,14 +8,15 @@
 - Plan: `C:\Users\admin\.claude\plans\now-i-want-to-functional-tulip-of-2435b5af-0f76-4dac-babe-10271dbff8e6.md`
 
 ## Current status
-- **Current phase:** Phase 1 done (2026-12-10). **Next:** Phase 2 (layout shell + motion).
+- **Current phase:** Phase 2 done (2026-12-11). **Next:** Phase 3 (content model).
 - MosinPortfolio theme is active (checked 2026-12-10).
 - Active plugins: ACF (free) 6.8.13, Contact Form 7 6.2.6, Classic Editor 1.7.0. Akismet and Hello Dolly are installed but inactive.
 
 ## Next steps (start here)
-- [ ] **Phase 2:** copy the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency and rename them. Build `header.php` and `footer.php` using `mosinportfolio_site_logo()`. Add `layout.css`, `motion.css` and the light/dark toggle (the tokens already define `[data-theme="light"]`).
-- [ ] When `header.php`/`footer.php` exist, switch `page-templates/template-styleguide.php` from its own document shell to `get_header()` / `get_footer()`.
-- Styleguide page: http://localhost/mosinportfolio/styleguide/ (page ID 8, published on the local site only, noindex). Use it to check every phase's styling.
+- [ ] **Phase 3:** CPTs, ACF Local JSON and helpers, demo-content script. Add the **Customizer** controls that the Phase 2 helpers already read (`inc/template-tags.php`), using these theme-mod names: `mosinportfolio_email`, `mosinportfolio_phone`, `mosinportfolio_cta_label`, `mosinportfolio_cta_url`, `mosinportfolio_available` (bool, default on), `mosinportfolio_available_label`. Add a CV file and the social links too.
+- Until then the header and footer show no email or phone, because the theme mods are empty.
+- Local only: a "Social" menu (LinkedIn, GitHub) is assigned to the `social` location so the header and menu have something to show.
+- Styleguide page: http://localhost/mosinportfolio/styleguide/ (page ID 8). It now uses the real header and footer.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -33,7 +34,7 @@
   - [x] git init, remote `origin` → github.com/mosin-shaikh01/mosinportfolio, push `main`
   - [x] Activate the theme in wp-admin (user)
 - [x] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons redrawn by hand from the `design/` reference PNG (do not trace or ship the watermarked raster); styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
-- [ ] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
+- [x] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
 - [ ] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
 - [ ] **Phase 4: Home page.** Hero, about snippet, skills marquee, featured projects (horizontal pin), experience timeline (scrub line), services, testimonials, latest posts, contact CTA
 - [ ] **Phase 5: Projects.** Archive with Flip filter, single case study, next project
@@ -58,3 +59,9 @@
 - 2026-12-10: Phase 1 picks: palette B (teal + amber) and Bricolage Grotesque + Figtree. A and C/D were the alternatives (logo blue → teal with Space Grotesk + DM Sans; lime/Unbounded; coral/Fraunces).
 - 2026-12-10: base.css, components.css and template-tags.php were copied from webagency and renamed (cyan → teal, violet → amber tokens). tokens.css is new. Radii are a little tighter than webagency's. Contact info and CTA helpers wait for Phase 3 (they need the Customizer).
 - Known issue: `.text-outline` with Bricolage shows faint inner lines where the variable font's contours overlap. Avoid outlined text in large headings, or switch it to Figtree, when Phase 4 uses it.
+- 2026-12-11: the user paused the plain-HTML portfolio brief and the `MosinPortfolio/` static folder; the theme's phases stay the plan. That folder and the `mosinportfolio-site` repo are kept as they are, not used.
+- 2026-12-11: Phase 2 shell, with https://novak.framer.ai/ as the reference for patterns only (no copying). Header: logo | availability badge, short social labels ("Li / Gh"), email | amber CTA pair (round arrow + pill), theme toggle, "Menu" pill. The primary menu opens full screen at every width, with numbered rows, arrow buttons, and an aside with contact, socials and the CTA. Without JS it shows as a link bar. Below 30em the theme toggle moves into the menu. The header hides on scroll down and returns on scroll up.
+- 2026-12-11: Footer is an inset rounded panel: big "Let's work together." call to action, three columns (Explore / Contact / Social, each replaceable by the footer-1..3 widget areas) and a bottom bar with Back to top. webagency's faded wordmark was dropped (too close to STT).
+- 2026-12-11: No preloader and no page transitions. They were stripped from motion.js and motion.css for speed. Kept: GSAP + ScrollTrigger + SplitText + Lenis, reveals, split text, magnetic, cursor, parallax, counters, marquee. Storage keys are `mp-theme` (and the event prefix is `mosinportfolio:`).
+- 2026-12-11: Fixed the Phase 1 known issue: `.text-outline` now uses `assets/fonts/bricolage-grotesque-800-outline.woff2`, a static Bricolage ExtraBold (opsz 96) with overlapping contours merged using fontTools (`varLib.instancer --remove-overlaps`), so outlined text has no inner lines.
+- 2026-12-11: Checked with Playwright on Edge at 1440 and 360: no console errors, no horizontal scroll, header and footer targets ≥ 44px, menu focus trap + Escape, theme toggle and storage, reduced motion (nothing hidden, no cursor) and no-JS (link bar, nothing hidden).

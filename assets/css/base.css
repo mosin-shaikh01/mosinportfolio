@@ -29,6 +29,19 @@
 	font-display: swap;
 }
 
+/*
+ * Static Bricolage Grotesque ExtraBold (opsz 96) with overlapping contours merged.
+ * Only for outlined text: with -webkit-text-stroke the variable font shows lines
+ * inside letters where its contours overlap.
+ */
+@font-face {
+	font-family: "Bricolage Outline";
+	src: url("../fonts/bricolage-grotesque-800-outline.woff2") format("woff2");
+	font-weight: 800;
+	font-style: normal;
+	font-display: swap;
+}
+
 /* ---------- Reset ---------- */
 *,
 *::before,
@@ -306,6 +319,8 @@ pre {
 }
 
 .text-outline {
+	font-family: "Bricolage Outline", var(--font-display);
+	font-weight: 800;
 	color: transparent;
 	-webkit-text-stroke: 1px var(--c-stroke);
 }
