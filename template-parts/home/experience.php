@@ -36,7 +36,18 @@ $mosinportfolio_about = mosinportfolio_page_url( 'about' );
 					</p>
 				<?php endif; ?>
 				<?php if ( $mosinportfolio_about ) : ?>
-					<div data-reveal><?php mosinportfolio_button( __( 'Full story', 'mosinportfolio' ), $mosinportfolio_about, array( 'variant' => 'ghost', 'icon' => 'arrow-right' ) ); ?></div>
+					<div data-reveal>
+					<?php
+					mosinportfolio_button(
+						__( 'Full story', 'mosinportfolio' ),
+						$mosinportfolio_about,
+						array(
+							'variant' => 'ghost',
+							'icon'    => 'arrow-right',
+						)
+					);
+					?>
+										</div>
 				<?php endif; ?>
 			</div>
 		</div>

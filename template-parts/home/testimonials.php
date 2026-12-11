@@ -34,7 +34,17 @@ if ( ! $mosinportfolio_quotes ) {
 					<blockquote class="quote-card__text"><?php echo wp_kses_post( wpautop( $mosinportfolio_quote->post_content ) ); ?></blockquote>
 					<figcaption class="quote-card__author">
 						<?php if ( has_post_thumbnail( $mosinportfolio_quote ) ) : ?>
-							<?php echo get_the_post_thumbnail( $mosinportfolio_quote, 'thumbnail', array( 'class' => 'quote-card__avatar', 'alt' => '', 'loading' => 'lazy' ) ); ?>
+							<?php
+							echo get_the_post_thumbnail(
+								$mosinportfolio_quote,
+								'thumbnail',
+								array(
+									'class'   => 'quote-card__avatar',
+									'alt'     => '',
+									'loading' => 'lazy',
+								)
+							);
+							?>
 						<?php else : ?>
 							<span class="quote-card__avatar quote-card__avatar--initial" aria-hidden="true"><?php echo esc_html( function_exists( 'mb_substr' ) ? mb_substr( $mosinportfolio_name, 0, 1 ) : substr( $mosinportfolio_name, 0, 1 ) ); ?></span>
 						<?php endif; ?>

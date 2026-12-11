@@ -28,8 +28,8 @@ if ( ! $mosinportfolio_services ) {
 		<ul class="home-services__grid list-reset" data-reveal="stagger">
 			<?php
 			foreach ( $mosinportfolio_services as $mosinportfolio_i => $mosinportfolio_service ) :
-				$mosinportfolio_m = mosinportfolio_service_meta( $mosinportfolio_service );
-				$mosinportfolio_i = sprintf( '%02d', $mosinportfolio_i + 1 );
+				$mosinportfolio_m   = mosinportfolio_service_meta( $mosinportfolio_service );
+				$mosinportfolio_i   = sprintf( '%02d', $mosinportfolio_i + 1 );
 				$mosinportfolio_svg = mosinportfolio_get_icon( $mosinportfolio_m['icon'] );
 				$mosinportfolio_svg = $mosinportfolio_svg ? $mosinportfolio_svg : mosinportfolio_get_icon( 'code' );
 				?>

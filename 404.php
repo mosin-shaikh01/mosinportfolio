@@ -35,7 +35,14 @@ get_header();
 				if ( $mosinportfolio_work ) {
 					mosinportfolio_button( __( 'See my work', 'mosinportfolio' ), $mosinportfolio_work, array( 'variant' => 'outline' ) );
 				}
-				mosinportfolio_button( __( 'Read the journal', 'mosinportfolio' ), mosinportfolio_posts_url(), array( 'variant' => 'ghost', 'icon' => 'arrow-right' ) );
+				mosinportfolio_button(
+					__( 'Read the journal', 'mosinportfolio' ),
+					mosinportfolio_posts_url(),
+					array(
+						'variant' => 'ghost',
+						'icon'    => 'arrow-right',
+					)
+				);
 				?>
 			</div>
 		</div>

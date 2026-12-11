@@ -115,8 +115,23 @@ get_header();
 			<p class="lede" data-reveal data-reveal-delay="0.2"><?php esc_html_e( 'Tokens, type, colour and components for the MosinPortfolio theme. Everything on this page is built from tokens.css.', 'mosinportfolio' ); ?></p>
 			<div class="cluster" data-reveal="stagger">
 				<?php
-				mosinportfolio_button( __( 'View projects', 'mosinportfolio' ), '#cards', array( 'size' => 'lg', 'icon' => 'arrow-up-right', 'magnetic' => true ) );
-				mosinportfolio_button( __( 'Get in touch', 'mosinportfolio' ), '#forms', array( 'variant' => 'outline', 'size' => 'lg' ) );
+				mosinportfolio_button(
+					__( 'View projects', 'mosinportfolio' ),
+					'#cards',
+					array(
+						'size'     => 'lg',
+						'icon'     => 'arrow-up-right',
+						'magnetic' => true,
+					)
+				);
+				mosinportfolio_button(
+					__( 'Get in touch', 'mosinportfolio' ),
+					'#forms',
+					array(
+						'variant' => 'outline',
+						'size'    => 'lg',
+					)
+				);
 				?>
 				<span class="tag tag--accent"><?php esc_html_e( 'Available for work', 'mosinportfolio' ); ?></span>
 			</div>
@@ -240,9 +255,23 @@ get_header();
 			<div class="cluster">
 				<?php
 				mosinportfolio_button( 'Primary', '#buttons', array( 'icon' => 'arrow-up-right' ) );
-				mosinportfolio_button( 'Gradient', '#buttons', array( 'variant' => 'gradient', 'icon' => 'arrow-up-right' ) );
+				mosinportfolio_button(
+					'Gradient',
+					'#buttons',
+					array(
+						'variant' => 'gradient',
+						'icon'    => 'arrow-up-right',
+					)
+				);
 				mosinportfolio_button( 'Outline', '#buttons', array( 'variant' => 'outline' ) );
-				mosinportfolio_button( 'Ghost link', '#buttons', array( 'variant' => 'ghost', 'icon' => 'arrow-right' ) );
+				mosinportfolio_button(
+					'Ghost link',
+					'#buttons',
+					array(
+						'variant' => 'ghost',
+						'icon'    => 'arrow-right',
+					)
+				);
 				?>
 				<button class="btn btn--outline btn--circle" type="button" aria-label="<?php esc_attr_e( 'Back to top', 'mosinportfolio' ); ?>"><span class="btn__icon"><?php mosinportfolio_icon( 'arrow-up' ); ?></span></button>
 				<button class="btn btn--primary" type="button" disabled>Disabled</button>
@@ -274,7 +303,17 @@ get_header();
 				<h2 class="section-head__title"><?php esc_html_e( 'What I', 'mosinportfolio' ); ?> <span class="text-gradient"><?php esc_html_e( 'build', 'mosinportfolio' ); ?></span></h2>
 				<div class="section-head__aside">
 					<p class="section-head__lede"><?php esc_html_e( 'Section heading, split variant: title on the left, lede and action on the right.', 'mosinportfolio' ); ?></p>
-					<?php mosinportfolio_button( __( 'All services', 'mosinportfolio' ), '#cards', array( 'variant' => 'outline', 'size' => 'sm', 'icon' => 'arrow-up-right' ) ); ?>
+					<?php
+					mosinportfolio_button(
+						__( 'All services', 'mosinportfolio' ),
+						'#cards',
+						array(
+							'variant' => 'outline',
+							'size'    => 'sm',
+							'icon'    => 'arrow-up-right',
+						)
+					);
+					?>
 				</div>
 			</div>
 			<div class="sg-cols-4" data-reveal="stagger">
@@ -364,7 +403,20 @@ get_header();
 					<label class="check"><input type="radio" name="sg-r"> <?php esc_html_e( 'Flexible', 'mosinportfolio' ); ?></label>
 				</div>
 				<div class="notice notice--success" role="status"><?php esc_html_e( 'Thanks! Your message is on its way.', 'mosinportfolio' ); ?></div>
-				<div><?php mosinportfolio_button( __( 'Send message', 'mosinportfolio' ), '', array( 'variant' => 'gradient', 'size' => 'lg', 'icon' => 'arrow-up-right', 'type' => 'submit' ) ); ?></div>
+				<div>
+				<?php
+				mosinportfolio_button(
+					__( 'Send message', 'mosinportfolio' ),
+					'',
+					array(
+						'variant' => 'gradient',
+						'size'    => 'lg',
+						'icon'    => 'arrow-up-right',
+						'type'    => 'submit',
+					)
+				);
+				?>
+				</div>
 			</form>
 		</div>
 	</section>

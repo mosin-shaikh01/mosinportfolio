@@ -80,7 +80,14 @@ while ( have_posts() ) :
 					<?php
 					mosinportfolio_cta_pair( 'md' );
 					if ( $mosinportfolio_work_url ) {
-						mosinportfolio_button( __( 'See my work', 'mosinportfolio' ), $mosinportfolio_work_url, array( 'variant' => 'ghost', 'icon' => 'arrow-right' ) );
+						mosinportfolio_button(
+							__( 'See my work', 'mosinportfolio' ),
+							$mosinportfolio_work_url,
+							array(
+								'variant' => 'ghost',
+								'icon'    => 'arrow-right',
+							)
+						);
 					}
 					?>
 				</div>

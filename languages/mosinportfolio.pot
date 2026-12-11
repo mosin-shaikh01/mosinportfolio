@@ -1,0 +1,1633 @@
+# Copyright (C) 2026 Mosin Shaikh
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: MosinPortfolio 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/mosin-shaikh01/mosinportfolio/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-11T18:38:08+01:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: mosinportfolio\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "MosinPortfolio"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/mosin-shaikh01/mosinportfolio"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "A bold, dark, motion-rich classic WordPress theme for Mosin Shaikh's personal portfolio. Smooth scroll, GSAP-powered reveals, projects and case studies, an experience timeline, services, blog and contact, with ACF-editable sections."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Mosin Shaikh"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://www.linkedin.com/in/mosin-shaikh01s/"
+msgstr ""
+
+#: 404.php:18
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:20
+msgid "Lost in the *scroll*"
+msgstr ""
+
+#: 404.php:22
+msgid "The link may be broken or the page may have moved. Try a search, or head back to somewhere familiar."
+msgstr ""
+
+#: 404.php:30
+msgid "Back to home"
+msgstr ""
+
+#: 404.php:36
+#: page-templates/template-about.php:84
+msgid "See my work"
+msgstr ""
+
+#: 404.php:39
+msgid "Read the journal"
+msgstr ""
+
+#: archive-project.php:44
+#: inc/blog.php:123
+msgid "All"
+msgstr ""
+
+#: archive-project.php:66
+#: template-parts/home/hero.php:86
+msgid "Portfolio"
+msgstr ""
+
+#: archive-project.php:67
+#: template-parts/home/hero.php:115
+#: template-parts/home/hero.php:145
+msgid "Selected work"
+msgstr ""
+
+#. translators: %s: number of projects, zero-padded.
+#: archive-project.php:77
+#, php-format
+msgid "%s project"
+msgid_plural "%s projects"
+msgstr[0] ""
+msgstr[1] ""
+
+#: archive-project.php:89
+msgid "Filter projects by type"
+msgstr ""
+
+#. translators: %d: number of projects shown (always 1).
+#: archive-project.php:114
+#, php-format
+msgid "Showing %d project"
+msgstr ""
+
+#. translators: %d: number of projects shown.
+#: archive-project.php:115
+#, php-format
+msgid "Showing %d projects"
+msgstr ""
+
+#: archive-project.php:140
+msgid "New case studies are being written up. Check back soon."
+msgstr ""
+
+#. translators: %s: number of articles, zero-padded.
+#: archive.php:27
+#: home.php:30
+#, php-format
+msgid "%s article"
+msgid_plural "%s articles"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of comments.
+#: comments.php:21
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:23
+msgid "Join the conversation"
+msgstr ""
+
+#: comments.php:44
+msgid "Older comments"
+msgstr ""
+
+#: comments.php:45
+msgid "Newer comments"
+msgstr ""
+
+#: comments.php:52
+msgid "Comments are closed."
+msgstr ""
+
+#: comments.php:59
+msgid "Leave a reply"
+msgstr ""
+
+#: comments.php:59
+msgid "Be the first to comment"
+msgstr ""
+
+#: comments.php:62
+msgid "Post comment"
+msgstr ""
+
+#: footer.php:24
+msgid "Have a project in mind?"
+msgstr ""
+
+#: footer.php:26
+msgid "Let’s work"
+msgstr ""
+
+#: footer.php:26
+msgid "together."
+msgstr ""
+
+#: footer.php:43
+msgid "Explore"
+msgstr ""
+
+#. Template Name of the theme
+#: footer.php:54
+msgid "Contact"
+msgstr ""
+
+#: footer.php:78
+msgid "Social"
+msgstr ""
+
+#: footer.php:87
+msgid "All rights reserved."
+msgstr ""
+
+#: footer.php:90
+msgid "Footer"
+msgstr ""
+
+#: footer.php:95
+#: page-templates/template-styleguide.php:276
+msgid "Back to top"
+msgstr ""
+
+#: header.php:27
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:38
+#: header.php:88
+msgid "Social links"
+msgstr ""
+
+#: header.php:47
+msgid "Primary"
+msgstr ""
+
+#: header.php:53
+#: header.php:93
+msgid "Switch to light theme"
+msgstr ""
+
+#: header.php:53
+#: header.php:93
+msgid "Switch to dark theme"
+msgstr ""
+
+#: header.php:54
+#: header.php:94
+msgid "Light theme"
+msgstr ""
+
+#: header.php:59
+msgid "Menu"
+msgstr ""
+
+#: header.php:59
+msgid "Close"
+msgstr ""
+
+#: header.php:70
+msgid "Main menu"
+msgstr ""
+
+#: header.php:78
+#: page-templates/template-contact.php:46
+#: page-templates/template-styleguide.php:128
+msgid "Get in touch"
+msgstr ""
+
+#: home.php:26
+#: inc/blog.php:68
+#: index.php:19
+msgid "Blog"
+msgstr ""
+
+#: home.php:27
+#: template-parts/home/posts.php:27
+msgid "Journal"
+msgstr ""
+
+#: inc/admin-notices.php:35
+msgid "Activate ACF"
+msgstr ""
+
+#: inc/admin-notices.php:38
+msgid "Install ACF"
+msgstr ""
+
+#: inc/admin-notices.php:45
+msgid "MosinPortfolio theme:"
+msgstr ""
+
+#: inc/admin-notices.php:46
+msgid "Advanced Custom Fields (the free plugin is enough) is needed to edit project, experience, service, testimonial and skill details. The site still works without it, but those fields are hidden."
+msgstr ""
+
+#: inc/admin-notices.php:50
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %d: minutes.
+#: inc/blog.php:42
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/blog.php:57
+msgid "Category"
+msgstr ""
+
+#: inc/blog.php:60
+#: page-templates/template-styleguide.php:329
+msgid "Tag"
+msgstr ""
+
+#: inc/blog.php:63
+#: inc/blog.php:261
+msgid "Author"
+msgstr ""
+
+#: inc/blog.php:66
+msgid "Archive"
+msgstr ""
+
+#: inc/blog.php:100
+msgid "Previous page"
+msgstr ""
+
+#: inc/blog.php:101
+msgid "Next page"
+msgstr ""
+
+#: inc/blog.php:107
+msgid "Pages"
+msgstr ""
+
+#: inc/blog.php:155
+msgid "Blog categories"
+msgstr ""
+
+#: inc/blog.php:218
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: inc/blog.php:222
+msgid "Share on X"
+msgstr ""
+
+#: inc/blog.php:226
+msgid "Share on Facebook"
+msgstr ""
+
+#. translators: %s: time ago, e.g. "3 days".
+#: inc/blog.php:267
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: inc/blog.php:274
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: inc/blog.php:286
+msgid "Reply"
+msgstr ""
+
+#: inc/blog.php:290
+msgid "Edit"
+msgstr ""
+
+#: inc/blog.php:329
+msgid "Notes from the workbench: WordPress, WooCommerce, performance and motion on the web, written up as I build."
+msgstr ""
+
+#: inc/contact-form-7.php:59
+msgid "Send"
+msgstr ""
+
+#: inc/contact-form-7.php:141
+msgid "Contact page form"
+msgstr ""
+
+#: inc/contact-form-7.php:142
+msgid "Contact Form 7 form shown on pages using the Contact template."
+msgstr ""
+
+#: inc/contact-form-7.php:145
+msgid "— First form —"
+msgstr ""
+
+#: inc/content.php:260
+msgid "Full-time"
+msgstr ""
+
+#: inc/content.php:261
+msgid "Part-time"
+msgstr ""
+
+#: inc/content.php:262
+msgid "Contract"
+msgstr ""
+
+#: inc/content.php:263
+msgid "Freelance"
+msgstr ""
+
+#: inc/content.php:264
+msgid "Internship"
+msgstr ""
+
+#: inc/content.php:267
+msgctxt "timeline date format"
+msgid "M Y"
+msgstr ""
+
+#: inc/content.php:270
+msgid "Present"
+msgstr ""
+
+#. translators: 1: start date, 2: end date or "Present".
+#: inc/content.php:276
+#, php-format
+msgctxt "date range"
+msgid "%1$s – %2$s"
+msgstr ""
+
+#: inc/content.php:417
+msgid "Frontend"
+msgstr ""
+
+#: inc/content.php:418
+msgid "Backend"
+msgstr ""
+
+#: inc/content.php:419
+msgid "CMS & e-commerce"
+msgstr ""
+
+#: inc/content.php:420
+#: page-templates/template-styleguide.php:400
+msgid "Design"
+msgstr ""
+
+#: inc/content.php:421
+msgid "Tools & workflow"
+msgstr ""
+
+#: inc/content.php:558
+msgid "Custom WordPress themes, WooCommerce stores and interactive sites. Each one built by hand around a clear goal, fast pages and an editor the client actually enjoys using."
+msgstr ""
+
+#: inc/customizer.php:132
+msgid "Theme Options"
+msgstr ""
+
+#: inc/customizer.php:141
+#: page-templates/template-contact.php:48
+msgid "Contact details"
+msgstr ""
+
+#: inc/customizer.php:142
+msgid "Shown in the header, the menu, the footer and the contact page. Leave a field empty to hide it."
+msgstr ""
+
+#: inc/customizer.php:151
+#: page-templates/template-contact.php:52
+#: page-templates/template-styleguide.php:378
+#: template-parts/home/contact.php:50
+msgid "Email"
+msgstr ""
+
+#: inc/customizer.php:161
+#: page-templates/template-contact.php:58
+#: template-parts/home/contact.php:57
+msgid "Phone"
+msgstr ""
+
+#: inc/customizer.php:162
+msgid "Shown as written; the call link uses the digits only."
+msgstr ""
+
+#: inc/customizer.php:172
+#: page-templates/template-contact.php:64
+#: template-parts/home/contact.php:64
+msgid "Location"
+msgstr ""
+
+#: inc/customizer.php:173
+msgid "e.g. “Based in Pune, India · working worldwide”."
+msgstr ""
+
+#: inc/customizer.php:183
+msgid "Availability"
+msgstr ""
+
+#: inc/customizer.php:184
+msgid "The pulsing badge in the header, the menu and the footer."
+msgstr ""
+
+#: inc/customizer.php:193
+msgid "Show the “available for work” badge"
+msgstr ""
+
+#: inc/customizer.php:203
+msgid "Badge text"
+msgstr ""
+
+#: inc/customizer.php:206
+#: inc/template-tags.php:263
+#: page-templates/template-styleguide.php:136
+msgid "Available for work"
+msgstr ""
+
+#: inc/customizer.php:214
+msgid "Call to action"
+msgstr ""
+
+#: inc/customizer.php:215
+msgid "The amber button in the header, the menu and the footer."
+msgstr ""
+
+#: inc/customizer.php:224
+#: inc/customizer.php:312
+msgid "Button label"
+msgstr ""
+
+#: inc/customizer.php:227
+#: inc/pages.php:35
+#: inc/template-tags.php:247
+msgid "Let’s talk"
+msgstr ""
+
+#: inc/customizer.php:235
+msgid "Button link"
+msgstr ""
+
+#: inc/customizer.php:236
+msgid "Empty links to the page with the slug “contact”. Use a full URL for a booking link."
+msgstr ""
+
+#: inc/customizer.php:246
+msgid "Show the “Let’s work together” band in the footer"
+msgstr ""
+
+#: inc/customizer.php:256
+#: page-templates/template-contact.php:71
+#: template-parts/home/contact.php:71
+#: template-parts/home/hero.php:109
+msgid "Social profiles"
+msgstr ""
+
+#. translators: %s: link to the Menus screen.
+#: inc/customizer.php:259
+#, php-format
+msgid "Full profile URLs; empty ones are hidden. A menu assigned to the “Social Links” location (%s) replaces this list, if you need other sites or a custom order."
+msgstr ""
+
+#: inc/customizer.php:260
+msgid "Menus"
+msgstr ""
+
+#: inc/customizer.php:283
+msgid "CV / résumé"
+msgstr ""
+
+#: inc/customizer.php:284
+msgid "A PDF (or Word file) offered as a download on the About page. Leave empty to hide the button."
+msgstr ""
+
+#: inc/customizer.php:301
+msgid "CV file"
+msgstr ""
+
+#: inc/customizer.php:315
+#: inc/template-tags.php:402
+msgid "Download CV"
+msgstr ""
+
+#: inc/home.php:38
+msgid "Mosin"
+msgstr ""
+
+#: inc/home.php:39
+msgid "WordPress · WooCommerce · Motion"
+msgstr ""
+
+#: inc/home.php:40
+msgid "Hi, I’m Mosin Shaikh"
+msgstr ""
+
+#: inc/home.php:41
+msgid "WordPress developer building *fast, custom* websites."
+msgstr ""
+
+#: inc/home.php:42
+msgid "I design and build custom WordPress themes and WooCommerce stores that load fast, move smoothly and stay easy to edit."
+msgstr ""
+
+#: inc/home.php:44
+msgid "Code that ships, sites that *last*."
+msgstr ""
+
+#: inc/home.php:45
+msgid "I turn designs into hand-built WordPress sites: no page builders, clean markup, real performance budgets and motion that feels considered. I work closely with designers, agencies and business owners, from the first sketch to launch day and beyond."
+msgstr ""
+
+#: inc/home.php:60
+msgid "Home page"
+msgstr ""
+
+#: inc/home.php:61
+msgid "Wrap words in *asterisks* to colour them in the headings. Everything else on the home page comes from Projects, Experience, Services, Testimonials, Skills and Posts."
+msgstr ""
+
+#: inc/home.php:68
+msgid "Hero: big name (one short word reads best)"
+msgstr ""
+
+#: inc/home.php:69
+msgid "Hero: services line at the top"
+msgstr ""
+
+#: inc/home.php:70
+msgid "Hero: greeting (bottom left)"
+msgstr ""
+
+#: inc/home.php:71
+msgid "Hero: intro (bottom left)"
+msgstr ""
+
+#: inc/home.php:72
+msgid "Hero: statement (bottom right)"
+msgstr ""
+
+#: inc/home.php:73
+msgid "About: heading"
+msgstr ""
+
+#: inc/home.php:74
+msgid "About: short bio"
+msgstr ""
+
+#: inc/home.php:101
+msgid "Portrait"
+msgstr ""
+
+#: inc/home.php:102
+msgid "A photo (portrait, about 4:5) shown as the middle card of the hero fan, in front of your featured projects."
+msgstr ""
+
+#: inc/pages.php:26
+#: template-parts/home/about.php:21
+#: template-parts/home/hero.php:32
+msgid "About me"
+msgstr ""
+
+#: inc/pages.php:27
+msgid "WordPress developer who cares about the details: fast pages, considered motion and an editor clients enjoy using."
+msgstr ""
+
+#: inc/pages.php:28
+msgid "Hi, I’m *Mosin*"
+msgstr ""
+
+#: inc/pages.php:29
+msgid "Tools of *the trade*"
+msgstr ""
+
+#: inc/pages.php:30
+msgid "The stack I reach for every day, grouped by where it sits in a project."
+msgstr ""
+
+#: inc/pages.php:31
+msgid "Where I’ve *worked*"
+msgstr ""
+
+#: inc/pages.php:32
+msgid "Where I *learned*"
+msgstr ""
+
+#: inc/pages.php:36
+msgid "I usually reply within one working day."
+msgstr ""
+
+#: inc/pages.php:37
+msgid "Start a project"
+msgstr ""
+
+#: inc/pages.php:38
+msgid "Questions, *answered*"
+msgstr ""
+
+#: inc/pages.php:39
+msgid "What kind of projects do you take on?"
+msgstr ""
+
+#: inc/pages.php:40
+msgid "Custom WordPress themes, WooCommerce stores, landing pages with motion, and ongoing improvements to existing sites. If it runs on WordPress, ask."
+msgstr ""
+
+#: inc/pages.php:41
+msgid "How long does a website take?"
+msgstr ""
+
+#: inc/pages.php:42
+msgid "A typical custom theme takes three to six weeks from the first call to launch. Smaller sites can be quicker; stores with custom features take longer. You get a timeline with dates before work starts."
+msgstr ""
+
+#: inc/pages.php:43
+msgid "How do you price your work?"
+msgstr ""
+
+#: inc/pages.php:44
+msgid "Per project, with a fixed quote after a short call about scope. Smaller changes and support are billed by the hour or as a monthly plan."
+msgstr ""
+
+#: inc/pages.php:45
+msgid "Will I be able to edit the site myself?"
+msgstr ""
+
+#: inc/pages.php:46
+msgid "Yes. Every site gets editing screens built around its content, no page builder to fight with, and a walkthrough at launch."
+msgstr ""
+
+#: inc/pages.php:47
+msgid "Do you work with agencies and designers?"
+msgstr ""
+
+#: inc/pages.php:48
+msgid "Often. I can build from your Figma files under your brand, join your project board and work with your team’s workflow."
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:40
+#: inc/post-types.php:85
+#, php-format
+msgid "Add New %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:42
+#: inc/post-types.php:81
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:44
+#, php-format
+msgid "New %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:46
+#, php-format
+msgctxt "single item"
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: inc/post-types.php:48
+#, php-format
+msgctxt "all items"
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: inc/post-types.php:50
+#: inc/post-types.php:89
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: plural name of the content type (lowercase).
+#: inc/post-types.php:52
+#: inc/post-types.php:91
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#. translators: %s: plural name of the content type (lowercase).
+#: inc/post-types.php:54
+#, php-format
+msgid "No %s found in Trash."
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:56
+#, php-format
+msgid "%s Archive"
+msgstr ""
+
+#: inc/post-types.php:57
+msgid "Featured image"
+msgstr ""
+
+#: inc/post-types.php:58
+msgid "Set featured image"
+msgstr ""
+
+#: inc/post-types.php:59
+msgid "Remove featured image"
+msgstr ""
+
+#: inc/post-types.php:60
+msgid "Use as featured image"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: inc/post-types.php:79
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:83
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: singular name of the content type.
+#: inc/post-types.php:87
+#, php-format
+msgid "New %s Name"
+msgstr ""
+
+#. translators: %s: plural name of the content type.
+#: inc/post-types.php:93
+#, php-format
+msgid "&larr; Back to %s"
+msgstr ""
+
+#: inc/post-types.php:107
+msgid "Project Type"
+msgstr ""
+
+#: inc/post-types.php:107
+msgid "Project Types"
+msgstr ""
+
+#: inc/post-types.php:108
+msgid "Used for the filters on the projects page."
+msgstr ""
+
+#: inc/post-types.php:125
+msgid "Skill"
+msgstr ""
+
+#: inc/post-types.php:125
+#: page-templates/template-about.php:149
+msgid "Skills"
+msgstr ""
+
+#: inc/post-types.php:126
+msgid "Languages, frameworks and tools. Tag projects and roles with them; the group and order fields drive the skills sections."
+msgstr ""
+
+#: inc/post-types.php:144
+msgid "Project"
+msgstr ""
+
+#: inc/post-types.php:144
+msgid "Projects"
+msgstr ""
+
+#: inc/post-types.php:145
+msgid "Case studies and selected work."
+msgstr ""
+
+#: inc/post-types.php:182
+#: inc/post-types.php:183
+#: page-templates/template-about.php:189
+#: template-parts/home/experience.php:23
+msgid "Experience"
+msgstr ""
+
+#: inc/post-types.php:185
+msgid "All Experience"
+msgstr ""
+
+#: inc/post-types.php:186
+msgid "Company logo"
+msgstr ""
+
+#: inc/post-types.php:187
+msgid "Set company logo"
+msgstr ""
+
+#: inc/post-types.php:190
+msgid "Jobs and education for the timeline. Title = role (or degree), content = a short summary."
+msgstr ""
+
+#: inc/post-types.php:204
+msgid "Service"
+msgstr ""
+
+#: inc/post-types.php:204
+#: page-templates/template-styleguide.php:302
+#: single-project.php:47
+#: template-parts/home/services.php:19
+msgid "Services"
+msgstr ""
+
+#: inc/post-types.php:205
+msgid "What I offer. Title = service, excerpt = one-line summary, content = details."
+msgstr ""
+
+#: inc/post-types.php:219
+msgid "Testimonial"
+msgstr ""
+
+#: inc/post-types.php:220
+msgid "Testimonials"
+msgstr ""
+
+#: inc/post-types.php:222
+msgid "Client photo"
+msgstr ""
+
+#: inc/post-types.php:223
+msgid "Set client photo"
+msgstr ""
+
+#: inc/post-types.php:226
+msgid "Client quotes. Title = client name, content = the quote."
+msgstr ""
+
+#: inc/post-types.php:246
+msgid "Project name"
+msgstr ""
+
+#: inc/post-types.php:248
+msgid "Role or degree, e.g. Senior WordPress Developer"
+msgstr ""
+
+#: inc/post-types.php:250
+msgid "Service name"
+msgstr ""
+
+#: inc/post-types.php:252
+#: page-templates/template-styleguide.php:352
+msgid "Client name"
+msgstr ""
+
+#: inc/setup.php:38
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/setup.php:39
+msgid "Footer Menu"
+msgstr ""
+
+#: inc/setup.php:40
+msgid "Social Links"
+msgstr ""
+
+#. translators: %s: parent menu item title.
+#: inc/walker-nav.php:140
+#, php-format
+msgid "Show submenu for %s"
+msgstr ""
+
+#: inc/walker-nav.php:264
+msgid "Home"
+msgstr ""
+
+#: inc/widgets.php:25
+msgid "Blog Sidebar"
+msgstr ""
+
+#: inc/widgets.php:27
+msgid "Shown next to posts and blog archives."
+msgstr ""
+
+#: inc/widgets.php:33
+msgid "Footer Column 1"
+msgstr ""
+
+#: inc/widgets.php:34
+msgid "Footer Column 2"
+msgstr ""
+
+#: inc/widgets.php:35
+msgid "Footer Column 3"
+msgstr ""
+
+#: inc/widgets.php:44
+msgid "Leave empty to show the theme default for this column."
+msgstr ""
+
+#. Template Name of the theme
+msgid "About"
+msgstr ""
+
+#: page-templates/template-about.php:34
+msgid "Year building"
+msgid_plural "Years building"
+msgstr[0] ""
+msgstr[1] ""
+
+#: page-templates/template-about.php:37
+msgid "Project shipped"
+msgid_plural "Projects shipped"
+msgstr[0] ""
+msgstr[1] ""
+
+#: page-templates/template-about.php:125
+msgid "My story"
+msgstr ""
+
+#: page-templates/template-about.php:190
+msgid "Education"
+msgstr ""
+
+#: page-templates/template-contact.php:70
+#: template-parts/home/contact.php:70
+msgid "Elsewhere"
+msgstr ""
+
+#: page-templates/template-contact.php:85
+msgid "Activate Contact Form 7 and create a form to show it here (Customize → Theme Options → Contact details picks which one)."
+msgstr ""
+
+#: page-templates/template-contact.php:87
+msgid "Email me about your project:"
+msgstr ""
+
+#: page-templates/template-contact.php:97
+msgid "FAQ"
+msgstr ""
+
+#: page-templates/template-contact.php:103
+msgid "Something else on your mind?"
+msgstr ""
+
+#: page-templates/template-contact.php:104
+msgid "Send me an email."
+msgstr ""
+
+#. Template Name of the theme
+#: page-templates/template-styleguide.php:95
+msgid "Styleguide"
+msgstr ""
+
+#: page-templates/template-styleguide.php:16
+#: page-templates/template-styleguide.php:97
+#: page-templates/template-styleguide.php:145
+msgid "Brand"
+msgstr ""
+
+#: page-templates/template-styleguide.php:25
+msgid "Neutrals"
+msgstr ""
+
+#: page-templates/template-styleguide.php:48
+msgid "WordPress development"
+msgstr ""
+
+#: page-templates/template-styleguide.php:48
+msgid "Sample card copy: custom themes and plugins, built to be fast and easy to edit."
+msgstr ""
+
+#: page-templates/template-styleguide.php:49
+msgid "UI build"
+msgstr ""
+
+#: page-templates/template-styleguide.php:49
+msgid "Sample card copy: turning designs into accessible, responsive front ends."
+msgstr ""
+
+#: page-templates/template-styleguide.php:50
+msgid "Performance"
+msgstr ""
+
+#: page-templates/template-styleguide.php:50
+msgid "Sample card copy: speed audits and fixes that move Core Web Vitals."
+msgstr ""
+
+#: page-templates/template-styleguide.php:51
+msgid "E-commerce"
+msgstr ""
+
+#: page-templates/template-styleguide.php:51
+msgid "Sample card copy: WooCommerce stores with clean checkout flows."
+msgstr ""
+
+#: page-templates/template-styleguide.php:93
+msgid "Styleguide sections"
+msgstr ""
+
+#: page-templates/template-styleguide.php:98
+#: page-templates/template-styleguide.php:174
+msgid "Colour"
+msgstr ""
+
+#: page-templates/template-styleguide.php:99
+msgid "Type"
+msgstr ""
+
+#: page-templates/template-styleguide.php:100
+msgid "Buttons"
+msgstr ""
+
+#: page-templates/template-styleguide.php:101
+msgid "Cards"
+msgstr ""
+
+#: page-templates/template-styleguide.php:102
+#: page-templates/template-styleguide.php:368
+msgid "Forms"
+msgstr ""
+
+#: page-templates/template-styleguide.php:103
+#: page-templates/template-styleguide.php:428
+msgid "Effects"
+msgstr ""
+
+#: page-templates/template-styleguide.php:113
+msgid "Design system v1"
+msgstr ""
+
+#: page-templates/template-styleguide.php:114
+msgid "Selected"
+msgstr ""
+
+#: page-templates/template-styleguide.php:114
+msgid "work."
+msgstr ""
+
+#: page-templates/template-styleguide.php:115
+msgid "Tokens, type, colour and components for the MosinPortfolio theme. Everything on this page is built from tokens.css."
+msgstr ""
+
+#: page-templates/template-styleguide.php:119
+msgid "View projects"
+msgstr ""
+
+#: page-templates/template-styleguide.php:146
+msgid "The MS monogram"
+msgstr ""
+
+#: page-templates/template-styleguide.php:147
+msgid "A vector redraw of the logo: one stroke runs from the M into the S. The dark-ground version ends in amber."
+msgstr ""
+
+#: page-templates/template-styleguide.php:175
+msgid "Teal and amber on a deep teal-black"
+msgstr ""
+
+#: page-templates/template-styleguide.php:194
+msgid "Gradients"
+msgstr ""
+
+#: page-templates/template-styleguide.php:209
+msgid "Typography"
+msgstr ""
+
+#: page-templates/template-styleguide.php:210
+msgid "Bricolage Grotesque for headlines, Figtree for reading"
+msgstr ""
+
+#: page-templates/template-styleguide.php:212
+msgid "Fluid sizes scale from a 360px to a 1440px viewport with clamp(). Both fonts are self-hosted variable woff2 files."
+msgstr ""
+
+#: page-templates/template-styleguide.php:218
+msgid "Built with care"
+msgstr ""
+
+#: page-templates/template-styleguide.php:223
+msgid "Lede: a short introduction that sets up the section in one or two lines."
+msgstr ""
+
+#: page-templates/template-styleguide.php:224
+msgid "Body copy is Figtree at 16–18px with a 1.65 line height and a 68ch measure. It stays comfortable to read in long case studies and blog posts."
+msgstr ""
+
+#: page-templates/template-styleguide.php:224
+msgid "This is a link"
+msgstr ""
+
+#: page-templates/template-styleguide.php:224
+msgid "this is strong"
+msgstr ""
+
+#: page-templates/template-styleguide.php:224
+msgid "this is italic"
+msgstr ""
+
+#: page-templates/template-styleguide.php:224
+msgid "and this is"
+msgstr ""
+
+#: page-templates/template-styleguide.php:226
+msgid "List items use a teal marker"
+msgstr ""
+
+#: page-templates/template-styleguide.php:227
+msgid "Spacing comes from the token scale"
+msgstr ""
+
+#: page-templates/template-styleguide.php:229
+msgid "A blockquote with a gradient rule, for pull quotes in posts."
+msgstr ""
+
+#: page-templates/template-styleguide.php:232
+msgid "Outlined"
+msgstr ""
+
+#: page-templates/template-styleguide.php:233
+msgid "Gradient"
+msgstr ""
+
+#: page-templates/template-styleguide.php:234
+msgid "Small muted text for meta and captions."
+msgstr ""
+
+#: page-templates/template-styleguide.php:252
+msgid "Actions"
+msgstr ""
+
+#: page-templates/template-styleguide.php:253
+msgid "Buttons and tags"
+msgstr ""
+
+#: page-templates/template-styleguide.php:285
+msgid "Say hello"
+msgstr ""
+
+#: page-templates/template-styleguide.php:303
+msgid "What I"
+msgstr ""
+
+#: page-templates/template-styleguide.php:303
+msgid "build"
+msgstr ""
+
+#: page-templates/template-styleguide.php:305
+msgid "Section heading, split variant: title on the left, lede and action on the right."
+msgstr ""
+
+#: page-templates/template-styleguide.php:308
+msgid "All services"
+msgstr ""
+
+#: page-templates/template-styleguide.php:340
+msgid "Project card with media"
+msgstr ""
+
+#: page-templates/template-styleguide.php:341
+msgid "The image zooms on hover. The title link covers the whole card."
+msgstr ""
+
+#: page-templates/template-styleguide.php:345
+#: page-templates/template-styleguide.php:346
+msgid "Stat label (sample)"
+msgstr ""
+
+#: page-templates/template-styleguide.php:349
+msgid "“Testimonial card. Real quotes come from the testimonial post type in Phase 3.”"
+msgstr ""
+
+#: page-templates/template-styleguide.php:352
+msgid "Role, Company"
+msgstr ""
+
+#: page-templates/template-styleguide.php:356
+msgid "Discover"
+msgstr ""
+
+#: page-templates/template-styleguide.php:357
+msgid "Flat card for process steps"
+msgstr ""
+
+#: page-templates/template-styleguide.php:369
+msgid "Let’s work together"
+msgstr ""
+
+#: page-templates/template-styleguide.php:370
+msgid "Field styles for the contact form, comments and search."
+msgstr ""
+
+#: page-templates/template-styleguide.php:374
+msgid "Name"
+msgstr ""
+
+#: page-templates/template-styleguide.php:375
+msgid "Your name"
+msgstr ""
+
+#: page-templates/template-styleguide.php:380
+msgid "Please enter a valid email address."
+msgstr ""
+
+#: page-templates/template-styleguide.php:383
+msgid "Project type"
+msgstr ""
+
+#: page-templates/template-styleguide.php:385
+msgid "New website"
+msgstr ""
+
+#: page-templates/template-styleguide.php:386
+msgid "Theme or plugin"
+msgstr ""
+
+#: page-templates/template-styleguide.php:387
+msgid "Something else"
+msgstr ""
+
+#: page-templates/template-styleguide.php:391
+msgid "Message"
+msgstr ""
+
+#: page-templates/template-styleguide.php:392
+msgid "A few lines about goals, timeline and scope"
+msgstr ""
+
+#: page-templates/template-styleguide.php:393
+msgid "Hint text under a field."
+msgstr ""
+
+#: page-templates/template-styleguide.php:396
+msgid "Underline input"
+msgstr ""
+
+#: page-templates/template-styleguide.php:397
+msgid "Your website"
+msgstr ""
+
+#: page-templates/template-styleguide.php:401
+msgid "Development"
+msgstr ""
+
+#: page-templates/template-styleguide.php:402
+msgid "ASAP"
+msgstr ""
+
+#: page-templates/template-styleguide.php:403
+msgid "Flexible"
+msgstr ""
+
+#: page-templates/template-styleguide.php:405
+msgid "Thanks! Your message is on its way."
+msgstr ""
+
+#: page-templates/template-styleguide.php:409
+msgid "Send message"
+msgstr ""
+
+#: page-templates/template-styleguide.php:429
+msgid "Glows, grid, grain and marquee"
+msgstr ""
+
+#: page-templates/template-styleguide.php:434
+msgid "Glow blobs sit behind content"
+msgstr ""
+
+#: page.php:56
+msgid "Page sections"
+msgstr ""
+
+#: page.php:56
+#: single.php:108
+msgid "Pages:"
+msgstr ""
+
+#. translators: %s: the search query.
+#: search.php:22
+#: search.php:24
+#: searchform.php:17
+msgid "Search"
+msgstr ""
+
+#. translators: %s: the search query.
+#: search.php:24
+#, php-format
+msgid "Results for *“%s”*"
+msgstr ""
+
+#. translators: %d: number of results.
+#: search.php:27
+#, php-format
+msgid "%d result"
+msgid_plural "%d results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:40
+msgid "Nothing matched your search. Try different or fewer words."
+msgstr ""
+
+#: search.php:41
+msgid "Search results"
+msgstr ""
+
+#: searchform.php:13
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:14
+msgid "Search articles and projects…"
+msgstr ""
+
+#: sidebar.php:14
+msgid "Sidebar"
+msgstr ""
+
+#: single-project.php:35
+msgid "The challenge"
+msgstr ""
+
+#: single-project.php:36
+msgid "The approach"
+msgstr ""
+
+#: single-project.php:37
+msgid "The result"
+msgstr ""
+
+#: single-project.php:44
+msgid "Client"
+msgstr ""
+
+#: single-project.php:45
+msgid "Role"
+msgstr ""
+
+#: single-project.php:46
+msgid "Year"
+msgstr ""
+
+#: single-project.php:66
+msgid "All work"
+msgstr ""
+
+#: single-project.php:94
+msgid "Visit site"
+msgstr ""
+
+#: single-project.php:107
+msgid "View code"
+msgstr ""
+
+#: single-project.php:147
+msgid "Results in numbers"
+msgstr ""
+
+#: single-project.php:166
+msgid "Case study"
+msgstr ""
+
+#: single-project.php:167
+msgid "The story behind the project"
+msgstr ""
+
+#: single-project.php:170
+msgid "Built with"
+msgstr ""
+
+#: single-project.php:197
+msgid "Gallery"
+msgstr ""
+
+#: single-project.php:230
+msgid "Client feedback"
+msgstr ""
+
+#: single-project.php:254
+msgid "More projects"
+msgstr ""
+
+#: single-project.php:261
+msgid "Next project"
+msgstr ""
+
+#: single.php:30
+#: single.php:194
+#: template-parts/home/posts.php:36
+msgid "All articles"
+msgstr ""
+
+#: single.php:46
+msgid "Written by"
+msgstr ""
+
+#: single.php:50
+msgid "Published"
+msgstr ""
+
+#: single.php:54
+msgid "Reading time"
+msgstr ""
+
+#: single.php:81
+msgid "Share this article"
+msgstr ""
+
+#: single.php:82
+msgid "Share"
+msgstr ""
+
+#: single.php:88
+#: template-parts/timeline.php:52
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: single.php:93
+msgid "Link copied"
+msgstr ""
+
+#: single.php:95
+msgid "Copy link"
+msgstr ""
+
+#: single.php:108
+msgid "Article pages"
+msgstr ""
+
+#: single.php:119
+msgid "Tags"
+msgstr ""
+
+#: single.php:127
+#: single.php:141
+msgid "About the author"
+msgstr ""
+
+#: single.php:158
+msgid "More articles"
+msgstr ""
+
+#: single.php:161
+msgid "Previous article"
+msgstr ""
+
+#: single.php:167
+msgid "Next article"
+msgstr ""
+
+#: single.php:187
+msgid "Keep reading"
+msgstr ""
+
+#: single.php:189
+msgid "More from the *journal*"
+msgstr ""
+
+#: template-parts/blog/loop.php:23
+msgid "Nothing here yet. Check back soon."
+msgstr ""
+
+#: template-parts/blog/loop.php:24
+msgid "Articles"
+msgstr ""
+
+#: template-parts/cards/post-card.php:49
+msgid "Latest"
+msgstr ""
+
+#: template-parts/cards/post-card.php:60
+msgid "Read article"
+msgstr ""
+
+#: template-parts/cards/post-card.php:60
+msgid "Read more"
+msgstr ""
+
+#: template-parts/cards/project-card.php:35
+#: template-parts/home/hero.php:134
+#: template-parts/home/projects.php:61
+msgid "View"
+msgstr ""
+
+#: template-parts/home/about.php:38
+msgid "More about me"
+msgstr ""
+
+#: template-parts/home/contact.php:24
+msgid "Have an idea? Let’s *build it* together."
+msgstr ""
+
+#: template-parts/home/contact.php:26
+msgid "Tell me about your project, timeline and budget. I usually reply within one working day."
+msgstr ""
+
+#: template-parts/home/experience.php:25
+msgid "Where I’ve *been building*"
+msgstr ""
+
+#. translators: %s: number of years.
+#: template-parts/home/experience.php:32
+#, php-format
+msgid "%s year of shipping websites for studios, brands and small businesses."
+msgid_plural "%s years of shipping websites for studios, brands and small businesses."
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/home/experience.php:42
+msgid "Full story"
+msgstr ""
+
+#: template-parts/home/hero.php:23
+msgid "Years of experience"
+msgstr ""
+
+#: template-parts/home/hero.php:24
+msgid "Projects shipped"
+msgstr ""
+
+#: template-parts/home/posts.php:29
+msgid "Notes from the *workbench*"
+msgstr ""
+
+#: template-parts/home/posts.php:32
+msgid "Write-ups on WordPress, performance and motion on the web."
+msgstr ""
+
+#: template-parts/home/projects.php:31
+msgid "Featured work"
+msgstr ""
+
+#: template-parts/home/projects.php:32
+msgid "Case studies"
+msgstr ""
+
+#: template-parts/home/projects.php:41
+msgid "All projects"
+msgstr ""
+
+#: template-parts/home/projects.php:93
+msgid "View case study"
+msgstr ""
+
+#: template-parts/home/services.php:21
+msgid "How I can *help*"
+msgstr ""
+
+#: template-parts/home/services.php:24
+msgid "From a single landing page to a full store: built by hand, tested properly and handed over with care."
+msgstr ""
+
+#: template-parts/home/skills.php:25
+msgid "Skills and tools"
+msgstr ""
+
+#: template-parts/home/testimonials.php:19
+msgid "Kind words"
+msgstr ""
+
+#: template-parts/home/testimonials.php:21
+msgid "What clients *say*"
+msgstr ""
+
+#: template-parts/timeline.php:45
+msgid "Now"
+msgstr ""
+
+#: template-parts/timeline.php:69
+msgid "Tools used"
+msgstr ""

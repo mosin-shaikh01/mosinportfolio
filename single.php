@@ -125,7 +125,18 @@ while ( have_posts() ) :
 
 				<?php if ( $mosinportfolio_bio ) : ?>
 					<section class="author-box" aria-label="<?php esc_attr_e( 'About the author', 'mosinportfolio' ); ?>">
-						<?php echo get_avatar( get_the_author_meta( 'ID' ), 80, '', '', array( 'class' => 'author-box__avatar', 'loading' => 'lazy' ) ); ?>
+						<?php
+						echo get_avatar(
+							get_the_author_meta( 'ID' ),
+							80,
+							'',
+							'',
+							array(
+								'class'   => 'author-box__avatar',
+								'loading' => 'lazy',
+							)
+						);
+						?>
 						<div class="author-box__body">
 							<p class="author-box__label"><?php esc_html_e( 'About the author', 'mosinportfolio' ); ?></p>
 							<h2 class="author-box__name"><?php the_author_posts_link(); ?></h2>
@@ -178,7 +189,16 @@ while ( have_posts() ) :
 						<?php echo mosinportfolio_accent_text( __( 'More from the *journal*', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 					</h2>
 					<div class="section-head__aside" data-reveal>
-						<?php mosinportfolio_button( __( 'All articles', 'mosinportfolio' ), mosinportfolio_posts_url(), array( 'variant' => 'outline', 'icon' => 'arrow-up-right' ) ); ?>
+						<?php
+						mosinportfolio_button(
+							__( 'All articles', 'mosinportfolio' ),
+							mosinportfolio_posts_url(),
+							array(
+								'variant' => 'outline',
+								'icon'    => 'arrow-up-right',
+							)
+						);
+						?>
 					</div>
 				</div>
 				<ul class="blog-list__grid list-reset" data-reveal="stagger">

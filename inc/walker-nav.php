@@ -66,8 +66,8 @@ class MosinPortfolio_Walker_Nav extends Walker_Nav_Menu {
 		if ( $real ) {
 			$classes[] = 'menu-item-' . $item->ID;
 		}
-		$classes   = apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth );
-		$has_kids  = in_array( 'menu-item-has-children', $classes, true );
+		$classes  = apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth );
+		$has_kids = in_array( 'menu-item-has-children', $classes, true );
 
 		$li_id = $real ? apply_filters( 'nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth ) : '';
 
@@ -216,7 +216,7 @@ function mosinportfolio_social_short_label( $url, $title ) {
 		'behance'   => 'Be',
 		'mail'      => '@',
 	);
-	$icon = mosinportfolio_social_icon_for_url( $url );
+	$icon   = mosinportfolio_social_icon_for_url( $url );
 	if ( isset( $labels[ $icon ] ) ) {
 		return $labels[ $icon ];
 	}

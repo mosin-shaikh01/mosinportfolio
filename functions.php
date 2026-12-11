@@ -29,6 +29,7 @@ $mosinportfolio_includes = array(
 	'pages',
 	'contact-form-7',
 	'blog',
+	'seo',
 	'template-tags',
 	'walker-nav',
 	'widgets',

@@ -31,9 +31,14 @@
 			li.style.setProperty('--i', i);
 		});
 
+		// Only visible items count: the menu's own theme toggle is display:none
+		// from 30em, and a hidden "last" item would let Tab escape the trap.
 		var focusables = function () {
-			return [toggle].concat(Array.prototype.slice.call(
-				menu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])')
+			return [toggle].concat(Array.prototype.filter.call(
+				menu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+				function (el) {
+					return el.getClientRects().length > 0;
+				}
 			));
 		};
 

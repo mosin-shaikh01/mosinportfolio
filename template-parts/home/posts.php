@@ -32,7 +32,14 @@ $mosinportfolio_blog = mosinportfolio_blog_url();
 				<p class="section-head__lede"><?php esc_html_e( 'Write-ups on WordPress, performance and motion on the web.', 'mosinportfolio' ); ?></p>
 				<?php
 				if ( $mosinportfolio_blog ) {
-					mosinportfolio_button( __( 'All articles', 'mosinportfolio' ), $mosinportfolio_blog, array( 'variant' => 'outline', 'icon' => 'arrow-up-right' ) );
+					mosinportfolio_button(
+						__( 'All articles', 'mosinportfolio' ),
+						$mosinportfolio_blog,
+						array(
+							'variant' => 'outline',
+							'icon'    => 'arrow-up-right',
+						)
+					);
 				}
 				?>
 			</div>

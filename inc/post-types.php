@@ -36,23 +36,23 @@ function mosinportfolio_post_type_labels( $singular, $plural, $extra = array() )
 			'singular_name'         => $singular,
 			'menu_name'             => $plural,
 			'all_items'             => $plural,
-			/* translators: %s: singular post type name. */
+			/* translators: %s: singular name of the content type. */
 			'add_new_item'          => sprintf( __( 'Add New %s', 'mosinportfolio' ), $singular ),
-			/* translators: %s: singular post type name. */
+			/* translators: %s: singular name of the content type. */
 			'edit_item'             => sprintf( __( 'Edit %s', 'mosinportfolio' ), $singular ),
-			/* translators: %s: singular post type name. */
+			/* translators: %s: singular name of the content type. */
 			'new_item'              => sprintf( __( 'New %s', 'mosinportfolio' ), $singular ),
-			/* translators: %s: singular post type name. */
+			/* translators: %s: singular name of the content type. */
 			'view_item'             => sprintf( _x( 'View %s', 'single item', 'mosinportfolio' ), $singular ),
-			/* translators: %s: plural post type name. */
+			/* translators: %s: plural name of the content type. */
 			'view_items'            => sprintf( _x( 'View %s', 'all items', 'mosinportfolio' ), $plural ),
-			/* translators: %s: plural post type name. */
+			/* translators: %s: plural name of the content type. */
 			'search_items'          => sprintf( __( 'Search %s', 'mosinportfolio' ), $plural ),
-			/* translators: %s: plural post type name (lowercase). */
+			/* translators: %s: plural name of the content type (lowercase). */
 			'not_found'             => sprintf( __( 'No %s found.', 'mosinportfolio' ), strtolower( $plural ) ),
-			/* translators: %s: plural post type name (lowercase). */
+			/* translators: %s: plural name of the content type (lowercase). */
 			'not_found_in_trash'    => sprintf( __( 'No %s found in Trash.', 'mosinportfolio' ), strtolower( $plural ) ),
-			/* translators: %s: singular post type name. */
+			/* translators: %s: singular name of the content type. */
 			'archives'              => sprintf( __( '%s Archive', 'mosinportfolio' ), $singular ),
 			'featured_image'        => __( 'Featured image', 'mosinportfolio' ),
 			'set_featured_image'    => __( 'Set featured image', 'mosinportfolio' ),
@@ -75,21 +75,21 @@ function mosinportfolio_taxonomy_labels( $singular, $plural ) {
 		'name'          => $plural,
 		'singular_name' => $singular,
 		'menu_name'     => $plural,
-		/* translators: %s: plural taxonomy name. */
+		/* translators: %s: plural name of the content type. */
 		'all_items'     => sprintf( __( 'All %s', 'mosinportfolio' ), $plural ),
-		/* translators: %s: singular taxonomy name. */
+		/* translators: %s: singular name of the content type. */
 		'edit_item'     => sprintf( __( 'Edit %s', 'mosinportfolio' ), $singular ),
-		/* translators: %s: singular taxonomy name. */
+		/* translators: %s: singular name of the content type. */
 		'view_item'     => sprintf( __( 'View %s', 'mosinportfolio' ), $singular ),
-		/* translators: %s: singular taxonomy name. */
+		/* translators: %s: singular name of the content type. */
 		'add_new_item'  => sprintf( __( 'Add New %s', 'mosinportfolio' ), $singular ),
-		/* translators: %s: singular taxonomy name. */
+		/* translators: %s: singular name of the content type. */
 		'new_item_name' => sprintf( __( 'New %s Name', 'mosinportfolio' ), $singular ),
-		/* translators: %s: plural taxonomy name. */
+		/* translators: %s: plural name of the content type. */
 		'search_items'  => sprintf( __( 'Search %s', 'mosinportfolio' ), $plural ),
-		/* translators: %s: plural taxonomy name (lowercase). */
+		/* translators: %s: plural name of the content type (lowercase). */
 		'not_found'     => sprintf( __( 'No %s found.', 'mosinportfolio' ), strtolower( $plural ) ),
-		/* translators: %s: plural taxonomy name. */
+		/* translators: %s: plural name of the content type. */
 		'back_to_items' => sprintf( __( '&larr; Back to %s', 'mosinportfolio' ), $plural ),
 	);
 }

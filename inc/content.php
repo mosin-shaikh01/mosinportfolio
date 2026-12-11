@@ -546,3 +546,15 @@ function mosinportfolio_post_skill_names( $post = null ) {
 	}
 	return $names;
 }
+
+/**
+ * The projects archive intro (also its meta description).
+ *
+ * @return string
+ */
+function mosinportfolio_projects_intro() {
+	return (string) apply_filters(
+		'mosinportfolio_projects_intro',
+		__( 'Custom WordPress themes, WooCommerce stores and interactive sites. Each one built by hand around a clear goal, fast pages and an editor the client actually enjoys using.', 'mosinportfolio' )
+	);
+}

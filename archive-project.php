@@ -31,10 +31,7 @@ $mosinportfolio_terms    = get_terms(
 );
 $mosinportfolio_terms    = is_wp_error( $mosinportfolio_terms ) ? array() : $mosinportfolio_terms;
 
-$mosinportfolio_intro = (string) apply_filters(
-	'mosinportfolio_projects_intro',
-	__( 'Custom WordPress themes, WooCommerce stores and interactive sites. Each one built by hand around a clear goal, fast pages and an editor the client actually enjoys using.', 'mosinportfolio' )
-);
+$mosinportfolio_intro = mosinportfolio_projects_intro();
 if ( $mosinportfolio_current && '' !== trim( $mosinportfolio_current->description ) ) {
 	$mosinportfolio_intro = wp_strip_all_tags( $mosinportfolio_current->description );
 }

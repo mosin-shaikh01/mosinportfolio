@@ -33,7 +33,16 @@ while ( have_posts() ) :
 		<?php if ( has_post_thumbnail() ) : ?>
 			<div class="container container--wide">
 				<figure class="post-cover" data-clip="up">
-					<?php the_post_thumbnail( 'mosinportfolio-hero', array( 'class' => 'post-cover__img', 'sizes' => '(min-width: 96rem) 96rem, 100vw', 'alt' => '' ) ); ?>
+					<?php
+					the_post_thumbnail(
+						'mosinportfolio-hero',
+						array(
+							'class' => 'post-cover__img',
+							'sizes' => '(min-width: 96rem) 96rem, 100vw',
+							'alt'   => '',
+						)
+					);
+					?>
 				</figure>
 			</div>
 		<?php endif; ?>

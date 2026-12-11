@@ -97,7 +97,7 @@ while ( have_posts() ) :
 												'icon'  => 'arrow-up-right',
 												'attrs' => array(
 													'target' => '_blank',
-													'rel'    => 'noopener',
+													'rel' => 'noopener',
 												),
 											)
 										);
@@ -111,7 +111,7 @@ while ( have_posts() ) :
 												'icon'    => 'github',
 												'attrs'   => array(
 													'target' => '_blank',
-													'rel'    => 'noopener',
+													'rel' => 'noopener',
 												),
 											)
 										);

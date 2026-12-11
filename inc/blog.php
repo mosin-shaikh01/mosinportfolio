@@ -238,12 +238,23 @@ function mosinportfolio_share_links() {
  * @param int        $depth   Depth.
  */
 function mosinportfolio_comment( $comment, $args, $depth ) {
-	$is_author = $comment->user_id && (int) $comment->user_id === (int) get_post_field( 'post_author', $comment->comment_post_ID );
+	$is_author = $comment->user_id && (int) get_post_field( 'post_author', $comment->comment_post_ID ) === (int) $comment->user_id;
 	?>
 	<li id="comment-<?php comment_ID(); ?>" <?php comment_class( $is_author ? 'comment--author' : '', $comment ); ?>>
 		<article class="comment__body">
 			<header class="comment__head">
-				<?php echo get_avatar( $comment, 48, '', '', array( 'class' => 'comment__avatar', 'loading' => 'lazy' ) ); ?>
+				<?php
+				echo get_avatar(
+					$comment,
+					48,
+					'',
+					'',
+					array(
+						'class'   => 'comment__avatar',
+						'loading' => 'lazy',
+					)
+				);
+				?>
 				<div>
 					<span class="comment__name"><?php comment_author_link( $comment ); ?></span>
 					<?php if ( $is_author ) : ?>
@@ -305,3 +316,15 @@ function mosinportfolio_comment_submit_button( $button, $args ) {
 	);
 }
 add_filter( 'comment_form_submit_button', 'mosinportfolio_comment_submit_button', 10, 2 );
+
+/**
+ * The blog intro: the posts page excerpt, else a default (also the posts
+ * page's meta description).
+ *
+ * @return string
+ */
+function mosinportfolio_blog_intro_text() {
+	$page = (int) get_option( 'page_for_posts' );
+	$text = $page ? trim( wp_strip_all_tags( get_post_field( 'post_excerpt', $page ) ) ) : '';
+	return '' !== $text ? $text : __( 'Notes from the workbench: WordPress, WooCommerce, performance and motion on the web, written up as I build.', 'mosinportfolio' );
+}

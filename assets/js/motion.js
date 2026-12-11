@@ -249,14 +249,17 @@
 		fade: {}
 	};
 
+	// Opacity only, not autoAlpha: visibility:hidden would drop content that has
+	// not been scrolled to yet from the accessibility tree (screen readers could
+	// not reach it). The CSS start state is opacity:0 too.
 	function initReveals() {
 		gsap.utils.toArray('[data-reveal]').forEach(function (el) {
 			var type = el.getAttribute('data-reveal') || 'up';
 			var delay = parseFloat(el.getAttribute('data-reveal-delay')) || 0;
 
 			if ('stagger' === type) {
-				gsap.fromTo(el.children, { autoAlpha: 0, y: 40 }, {
-					autoAlpha: 1,
+				gsap.fromTo(el.children, { opacity: 0, y: 40 }, {
+					opacity: 1,
 					y: 0,
 					duration: 1,
 					delay: delay,
@@ -267,9 +270,9 @@
 				return;
 			}
 
-			var from = Object.assign({ autoAlpha: 0 }, revealFrom[type] || revealFrom.up);
+			var from = Object.assign({ opacity: 0 }, revealFrom[type] || revealFrom.up);
 			gsap.fromTo(el, from, {
-				autoAlpha: 1,
+				opacity: 1,
 				x: 0,
 				y: 0,
 				scale: 1,
@@ -299,8 +302,21 @@
 			var types = { lines: 'lines', words: 'lines,words', chars: 'lines,words,chars' };
 			var stagger = { lines: 0.1, words: 0.035, chars: 0.015 };
 
+			// aria-label is only allowed on headings and similar roles, not on a
+			// plain span/div/p. There, hide the split pieces and put a screen
+			// reader copy of the text beside them instead.
+			var aria = 'auto';
+			if (!/^(H[1-6]|A|BUTTON|LABEL|LI|BLOCKQUOTE)$/.test(el.nodeName) && !el.hasAttribute('role')) {
+				aria = 'hidden';
+				var copy = document.createElement('span');
+				copy.className = 'screen-reader-text';
+				copy.textContent = el.textContent.trim();
+				el.parentNode.insertBefore(copy, el);
+			}
+
 			SplitText.create(el, {
 				type: types[unit],
+				aria: aria,
 				mask: 'lines',
 				linesClass: 'split-line',
 				wordsClass: 'split-word',

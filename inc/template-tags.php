@@ -119,7 +119,7 @@ function mosinportfolio_get_button( $label, $url = '', $args = array() ) {
 		$attrs['data-magnetic'] = '';
 	}
 	if ( $url ) {
-		$tag          = 'a';
+		$tag           = 'a';
 		$attrs['href'] = esc_url( $url );
 	} else {
 		$tag           = 'button';
