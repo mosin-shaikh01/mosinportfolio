@@ -53,7 +53,8 @@ function mosinportfolio_customizer_defaults() {
 	foreach ( array_keys( mosinportfolio_social_networks() ) as $network ) {
 		$defaults[ 'mosinportfolio_social_' . $network ] = '';
 	}
-	return $defaults;
+	// Other modules (inc/home.php) add their settings' defaults here.
+	return apply_filters( 'mosinportfolio_customizer_defaults', $defaults );
 }
 
 /**

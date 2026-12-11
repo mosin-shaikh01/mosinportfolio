@@ -19,7 +19,9 @@
  *   .card                                               spotlight follows the pointer (--mx/--my)
  *   .marquee--animate                                   speeds up with scroll velocity
  *   data-horizontal + data-horizontal-track             pinned sideways scroll (>= 60em)
- *   data-scrub-line                                     line draws in with the scroll
+ *   data-scrub-line="x|y"                               line draws in with the scroll; with
+ *                                                       "y", [data-scrub-step] items in its
+ *                                                       [data-scrub-root] get .is-reached
  *   data-clip="up|down|left|right"                      image frame wipes open (clip-path);
  *                                                       its <img> settles from a zoom
  *
@@ -514,18 +516,43 @@
 		});
 	}
 
-	/* [data-scrub-line]: a line that draws itself (scaleX) as its section scrolls by. */
+	/*
+	 * [data-scrub-line]: a line that draws itself as its section scrolls by.
+	 * Default is horizontal (scaleX). data-scrub-line="y" draws down (scaleY)
+	 * across its closest [data-scrub-root] (or section), and marks every
+	 * [data-scrub-step] inside that root with .is-reached once the line gets to it.
+	 */
 	function initScrubLines() {
 		gsap.utils.toArray('[data-scrub-line]').forEach(function (el) {
-			gsap.fromTo(el, { scaleX: 0 }, {
-				scaleX: 1,
-				ease: 'none',
-				scrollTrigger: {
-					trigger: el.closest('section') || el,
-					start: 'top 65%',
-					end: 'bottom 75%',
-					scrub: true
-				}
+			var vertical = 'y' === el.getAttribute('data-scrub-line');
+			var root = el.closest(vertical ? '[data-scrub-root], section' : 'section') || el;
+			var prop = vertical ? 'scaleY' : 'scaleX';
+			var from = {};
+			var to = { ease: 'none' };
+			from[prop] = 0;
+			to[prop] = 1;
+			to.scrollTrigger = vertical
+				? { trigger: root, start: 'top 70%', end: 'bottom 70%', scrub: true }
+				: { trigger: root, start: 'top 65%', end: 'bottom 75%', scrub: true };
+			gsap.fromTo(el, from, to);
+
+			if (!vertical) {
+				return;
+			}
+			root.classList.add('is-scrubbing');
+			gsap.utils.toArray(root.querySelectorAll('[data-scrub-step]')).forEach(function (step) {
+				// Stays on once reached; only scrolling back above it turns it off.
+				ScrollTrigger.create({
+					trigger: step,
+					start: 'top 70%',
+					end: 'max',
+					onEnter: function () {
+						step.classList.add('is-reached');
+					},
+					onLeaveBack: function () {
+						step.classList.remove('is-reached');
+					}
+				});
 			});
 		});
 	}

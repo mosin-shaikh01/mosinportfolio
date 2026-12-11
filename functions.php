@@ -25,6 +25,7 @@ $mosinportfolio_includes = array(
 	'post-types',
 	'content',
 	'customizer',
+	'home',
 	'template-tags',
 	'walker-nav',
 	'widgets',
