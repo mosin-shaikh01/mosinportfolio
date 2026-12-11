@@ -1,0 +1,614 @@
+{
+	"key": "group_mosinportfolio_project",
+	"title": "Project details",
+	"fields": [
+		{
+			"key": "field_mp_tab_overview",
+			"label": "Overview",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_mp_project_tagline",
+			"label": "Tagline",
+			"name": "project_tagline",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One or two sentences under the title on the case study and the project card.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 220,
+			"rows": 2,
+			"placeholder": "",
+			"new_lines": ""
+		},
+		{
+			"key": "field_mp_project_role",
+			"label": "My role",
+			"name": "project_role",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "Design + WordPress development",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_client",
+			"label": "Client",
+			"name": "project_client",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "Empty for personal projects.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "25",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_year",
+			"label": "Year",
+			"name": "project_year",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "25",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 10,
+			"placeholder": "2026",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_url",
+			"label": "Live site",
+			"name": "project_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_mp_project_repo",
+			"label": "Source code",
+			"name": "project_repo",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "GitHub or similar. Leave empty for private code.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_mp_project_featured",
+			"label": "Featured",
+			"name": "project_featured",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show in the home page’s featured projects",
+			"default_value": 0,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_mp_project_accent",
+			"label": "Accent colour",
+			"name": "project_accent",
+			"aria-label": "",
+			"type": "color_picker",
+			"instructions": "Tints the glow on the case study. Optional.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"enable_opacity": 0,
+			"return_format": "string"
+		},
+		{
+			"key": "field_mp_project_stack_note",
+			"label": "Stack",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "The tech stack is the <strong>Skills</strong> box in the sidebar; the filter on the projects page uses <strong>Project Types</strong>. The card image is the featured image.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_mp_tab_case_study",
+			"label": "Case study",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_mp_project_challenge",
+			"label": "The challenge",
+			"name": "project_challenge",
+			"aria-label": "",
+			"type": "wysiwyg",
+			"instructions": "What was the problem or brief?",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0,
+			"delay": 1
+		},
+		{
+			"key": "field_mp_project_solution",
+			"label": "The solution",
+			"name": "project_solution",
+			"aria-label": "",
+			"type": "wysiwyg",
+			"instructions": "What did you build, and how?",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0,
+			"delay": 1
+		},
+		{
+			"key": "field_mp_project_result",
+			"label": "The result",
+			"name": "project_result",
+			"aria-label": "",
+			"type": "wysiwyg",
+			"instructions": "What changed for the client or users?",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"tabs": "all",
+			"toolbar": "basic",
+			"media_upload": 0,
+			"delay": 1
+		},
+		{
+			"key": "field_mp_project_stats_note",
+			"label": "Result numbers",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Up to three headline numbers shown with the result, e.g. “+40%” / “faster page loads”. A row with no value is hidden.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_mp_project_stat_1_value",
+			"label": "Number 1",
+			"name": "project_stat_1_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 12,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_stat_1_label",
+			"label": "Label 1",
+			"name": "project_stat_1_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "66",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 60,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_stat_2_value",
+			"label": "Number 2",
+			"name": "project_stat_2_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 12,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_stat_2_label",
+			"label": "Label 2",
+			"name": "project_stat_2_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "66",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 60,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_stat_3_value",
+			"label": "Number 3",
+			"name": "project_stat_3_value",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 12,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_project_stat_3_label",
+			"label": "Label 3",
+			"name": "project_stat_3_label",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "66",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": 60,
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_tab_gallery",
+			"label": "Gallery",
+			"name": "",
+			"aria-label": "",
+			"type": "tab",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"placement": "top",
+			"endpoint": 0
+		},
+		{
+			"key": "field_mp_project_gallery_note",
+			"label": "Gallery images",
+			"name": "",
+			"aria-label": "",
+			"type": "message",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Up to six screenshots, shown in this order. The image caption is shown under each one; the alt text is read by screen readers.",
+			"new_lines": "wpautop",
+			"esc_html": 0
+		},
+		{
+			"key": "field_mp_project_gallery_1",
+			"label": "Image 1",
+			"name": "project_gallery_1",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_mp_project_gallery_2",
+			"label": "Image 2",
+			"name": "project_gallery_2",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_mp_project_gallery_3",
+			"label": "Image 3",
+			"name": "project_gallery_3",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_mp_project_gallery_4",
+			"label": "Image 4",
+			"name": "project_gallery_4",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_mp_project_gallery_5",
+			"label": "Image 5",
+			"name": "project_gallery_5",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		},
+		{
+			"key": "field_mp_project_gallery_6",
+			"label": "Image 6",
+			"name": "project_gallery_6",
+			"aria-label": "",
+			"type": "image",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"return_format": "id",
+			"library": "all",
+			"min_width": "",
+			"min_height": "",
+			"min_size": "",
+			"max_width": "",
+			"max_height": "",
+			"max_size": "",
+			"mime_types": "",
+			"preview_size": "medium"
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "project"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": [
+		"custom_fields"
+	],
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

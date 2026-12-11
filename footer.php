@@ -62,6 +62,9 @@ $mosinportfolio_name    = get_bloginfo( 'name', 'display' );
 							<?php if ( $mosinportfolio_contact['phone'] ) : ?>
 								<li><a href="<?php echo esc_url( 'tel:' . preg_replace( '/[^0-9+]/', '', $mosinportfolio_contact['phone'] ) ); ?>"><?php echo esc_html( $mosinportfolio_contact['phone'] ); ?></a></li>
 							<?php endif; ?>
+							<?php if ( $mosinportfolio_contact['location'] ) : ?>
+								<li class="footer-contact__location"><?php echo esc_html( $mosinportfolio_contact['location'] ); ?></li>
+							<?php endif; ?>
 						</ul>
 					</section>
 				<?php endif; ?>
@@ -70,10 +73,10 @@ $mosinportfolio_name    = get_bloginfo( 'name', 'display' );
 			<div class="footer-col footer-col--end">
 				<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
 					<?php dynamic_sidebar( 'footer-3' ); ?>
-				<?php elseif ( has_nav_menu( 'social' ) ) : ?>
+				<?php elseif ( mosinportfolio_has_social() ) : ?>
 					<nav class="widget" aria-labelledby="footer-social">
 						<h2 class="widget__title footer__heading" id="footer-social"><?php esc_html_e( 'Social', 'mosinportfolio' ); ?></h2>
-						<?php mosinportfolio_nav_menu( 'social', 'plain' ); ?>
+						<?php mosinportfolio_social_nav( 'plain' ); ?>
 					</nav>
 				<?php endif; ?>
 			</div>

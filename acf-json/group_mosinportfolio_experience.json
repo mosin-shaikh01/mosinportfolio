@@ -1,0 +1,221 @@
+{
+	"key": "group_mosinportfolio_experience",
+	"title": "Experience details",
+	"fields": [
+		{
+			"key": "field_mp_experience_kind",
+			"label": "Kind",
+			"name": "experience_kind",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"work": "Work",
+				"education": "Education"
+			},
+			"default_value": "work",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 0,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_mp_experience_company",
+			"label": "Company / school",
+			"name": "experience_company",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_experience_company_url",
+			"label": "Website",
+			"name": "experience_company_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_mp_experience_location",
+			"label": "Location",
+			"name": "experience_location",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "Pune, India · Remote",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_experience_type",
+			"label": "Employment type",
+			"name": "experience_type",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "Work only.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"full-time": "Full-time",
+				"part-time": "Part-time",
+				"contract": "Contract",
+				"freelance": "Freelance",
+				"internship": "Internship"
+			},
+			"default_value": false,
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 1,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_mp_experience_current",
+			"label": "Current",
+			"name": "experience_current",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "33",
+				"class": "",
+				"id": ""
+			},
+			"message": "I’m here now",
+			"default_value": 0,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		},
+		{
+			"key": "field_mp_experience_start",
+			"label": "Start",
+			"name": "experience_start",
+			"aria-label": "",
+			"type": "date_picker",
+			"instructions": "Only the month and year are shown. The timeline is sorted by this date, newest first.",
+			"required": 1,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"display_format": "F Y",
+			"return_format": "Ymd",
+			"first_day": 1
+		},
+		{
+			"key": "field_mp_experience_end",
+			"label": "End",
+			"name": "experience_end",
+			"aria-label": "",
+			"type": "date_picker",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": [
+				[
+					{
+						"field": "field_mp_experience_current",
+						"operator": "!=",
+						"value": "1"
+					}
+				]
+			],
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"display_format": "F Y",
+			"return_format": "Ymd",
+			"first_day": 1
+		},
+		{
+			"key": "field_mp_experience_highlights",
+			"label": "Highlights",
+			"name": "experience_highlights",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One achievement per line. Tag the tools you used in the Skills box.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"rows": 5,
+			"placeholder": "",
+			"new_lines": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "experience"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "acf_after_title",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

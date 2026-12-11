@@ -8,15 +8,16 @@
 - Plan: `C:\Users\admin\.claude\plans\now-i-want-to-functional-tulip-of-2435b5af-0f76-4dac-babe-10271dbff8e6.md`
 
 ## Current status
-- **Current phase:** Phase 2 done (2026-12-11). **Next:** Phase 3 (content model).
+- **Current phase:** Phase 3 done (2026-12-11). **Next:** Phase 4 (home page).
 - MosinPortfolio theme is active (checked 2026-12-10).
 - Active plugins: ACF (free) 6.8.13, Contact Form 7 6.2.6, Classic Editor 1.7.0. Akismet and Hello Dolly are installed but inactive.
 
 ## Next steps (start here)
-- [ ] **Phase 3:** CPTs, ACF Local JSON and helpers, demo-content script. Add the **Customizer** controls that the Phase 2 helpers already read (`inc/template-tags.php`), using these theme-mod names: `mosinportfolio_email`, `mosinportfolio_phone`, `mosinportfolio_cta_label`, `mosinportfolio_cta_url`, `mosinportfolio_available` (bool, default on), `mosinportfolio_available_label`. Add a CV file and the social links too.
-- Until then the header and footer show no email or phone, because the theme mods are empty.
-- Local only: a "Social" menu (LinkedIn, GitHub) is assigned to the `social` location so the header and menu have something to show.
-- Styleguide page: http://localhost/mosinportfolio/styleguide/ (page ID 8). It now uses the real header and footer.
+- [ ] **Phase 4:** build `front-page.php` from the Phase 3 helpers in `inc/content.php`: hero, about snippet, skills marquee (`mosinportfolio_get_skills( array( 'marquee' => true ) )`), featured projects (`mosinportfolio_get_projects( array( 'featured' => true ) )`, horizontal pin), experience timeline (`mosinportfolio_get_experience()` + `mosinportfolio_experience_meta()`, scrub line), services, testimonials, latest posts, contact CTA. A "5+ years" counter can use `mosinportfolio_years_of_experience()`.
+- Front page is still "latest posts" in Settings → Reading; `front-page.php` takes over the home page either way. Decide in Phase 4 whether to set a static Home page.
+- Local demo data is loaded (`C:\xampp\htdocs\MosinPortfolio\tools\demo-content.php`, outside the repo): 6 projects (4 featured, each with a featured image and 3 gallery images), 4 project types, 15 skills, 3 jobs + 1 education entry, 4 services, 3 testimonials, About/Contact/Blog pages, "Demo Primary" and "Demo Footer" menus, and Customizer placeholders (`hello@example.com`, location, LinkedIn/GitHub, a placeholder CV PDF). All names, companies and quotes are invented. Run the script with `remove` to delete all of it.
+- Still needed from the user: photo, bio, real CV, real projects, experience history, real email/phone. Put contact details in Customize → Theme Options. The Phase 2 "Social" menu (real LinkedIn/GitHub) still overrides the Customizer social URLs locally.
+- Single project, projects archive and type pages still fall back to `index.php` until Phase 5.
 
 ## Session rules (every phase)
 1. Read this file first, then run `git pull`.
@@ -35,7 +36,7 @@
   - [x] Activate the theme in wp-admin (user)
 - [x] **Phase 1: Design system.** Palette + font pick with the user; `tokens.css`, `base.css`, `components.css`; self-hosted fonts; logo/monogram SVG and favicons redrawn by hand from the `design/` reference PNG (do not trace or ship the watermarked raster); styleguide page template; `inc/template-tags.php` (`_icon()`, `_button()`, `_site_logo()`)
 - [x] **Phase 2: Layout shell + motion.** Copy and rename the vendor files (GSAP, Lenis), `motion.js` and `main.js` from webagency. Then `header.php`, `footer.php` (nav, full-screen menu, socials, "available for work" badge, CTA band), `layout.css`, `motion.css`, light/dark toggle, walker/widgets
-- [ ] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
+- [x] **Phase 3: Content model.** CPTs `project` (/projects/, taxonomy `project_type`), `experience`, `service`, `testimonial`; skills; ACF Local JSON + helpers (copied from webagency); Customizer (contact, socials, CV file, availability); demo-content script outside the repo
 - [ ] **Phase 4: Home page.** Hero, about snippet, skills marquee, featured projects (horizontal pin), experience timeline (scrub line), services, testimonials, latest posts, contact CTA
 - [ ] **Phase 5: Projects.** Archive with Flip filter, single case study, next project
 - [ ] **Phase 6: About + Experience + Contact.** About template (story, skills, timeline, education, CV), contact template (CF7, details, socials, FAQ)
@@ -65,3 +66,8 @@
 - 2026-12-11: No preloader and no page transitions. They were stripped from motion.js and motion.css for speed. Kept: GSAP + ScrollTrigger + SplitText + Lenis, reveals, split text, magnetic, cursor, parallax, counters, marquee. Storage keys are `mp-theme` (and the event prefix is `mosinportfolio:`).
 - 2026-12-11: Fixed the Phase 1 known issue: `.text-outline` now uses `assets/fonts/bricolage-grotesque-800-outline.woff2`, a static Bricolage ExtraBold (opsz 96) with overlapping contours merged using fontTools (`varLib.instancer --remove-overlaps`), so outlined text has no inner lines.
 - 2026-12-11: Checked with Playwright on Edge at 1440 and 360: no console errors, no horizontal scroll, header and footer targets ≥ 44px, menu focus trap + Escape, theme toggle and storage, reduced motion (nothing hidden, no cursor) and no-JS (link bar, nothing hidden).
+- 2026-12-11: Phase 3 content model. `project` is public (`/projects/`, `/project-type/<slug>/`, archive shows all projects in menu_order then date). `experience`, `service` and `testimonial` have no front-end URLs. Skills are a **non-public taxonomy `skill`** shared by projects and experience, so a project's stack and a job's tools are the same terms; term fields hold group (frontend/backend/cms/design/tools), level (optional %), order and "in marquee".
+- 2026-12-11: Experience covers both work and education (`experience_kind`), which saves a separate CPT for the About page's education list. Dates are ACF date pickers stored as `Ymd`; the timeline sorts by start date in PHP, shows "Mon YYYY – Present" when "Current" is on, and hides the End field while it is.
+- 2026-12-11: Project fields: tagline, role, client, year, live + repo URLs, featured, accent colour, challenge/solution/result (WYSIWYG), 3 numbered result stats, 6 numbered gallery images (ACF free has no gallery or repeater). Card image = featured image. Field keys are `field_mp_<name>`, group keys `group_mosinportfolio_<type>`; `acf-json/` is generated, so edits made in wp-admin are written back there and must be committed.
+- 2026-12-11: Customizer → Theme Options has five sections: Contact (email, phone, location), Availability, Call to action (+ footer band toggle), Social profiles (LinkedIn, GitHub, X, Instagram, Dribbble, Behance, YouTube) and CV (media control, PDF/Word only, + label). Templates read settings through `mosinportfolio_option()` and the helpers in template-tags.php. A menu in the `social` location wins over the Customizer social URLs (`mosinportfolio_social_nav()` renders either through the same walker; fallback items get no li id).
+- 2026-12-11: Checked: `php -l` on all PHP; helpers give the same output with ACF on and skipped; WP-CLI render of /, /projects/, a project, a project type, /about/, /contact/ and /styleguide/ with E_ALL raised no theme notices (ACF on and off); Edge at 1440 and 390 showed no console errors and no horizontal scroll with the email now in the header; webagency is clean.

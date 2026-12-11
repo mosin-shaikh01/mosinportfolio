@@ -206,19 +206,20 @@ function mosinportfolio_site_logo( $class = '', $show_name = true ) {
 }
 
 /**
- * Contact details shown in the header, full-screen menu and footer.
+ * Contact details shown in the header, full-screen menu, footer and contact page.
  *
- * Read from theme mods (the Customizer controls arrive in Phase 3). Empty values
- * are not shown. Filter with 'mosinportfolio_contact_info'.
+ * Set in Customize → Theme Options → Contact details. Empty values are not
+ * shown. Filter with 'mosinportfolio_contact_info'.
  *
- * @return array{email:string,phone:string}
+ * @return array{email:string,phone:string,location:string}
  */
 function mosinportfolio_contact_info() {
 	return apply_filters(
 		'mosinportfolio_contact_info',
 		array(
-			'email' => sanitize_email( (string) get_theme_mod( 'mosinportfolio_email', '' ) ),
-			'phone' => (string) get_theme_mod( 'mosinportfolio_phone', '' ),
+			'email'    => sanitize_email( (string) mosinportfolio_option( 'mosinportfolio_email' ) ),
+			'phone'    => (string) mosinportfolio_option( 'mosinportfolio_phone' ),
+			'location' => (string) mosinportfolio_option( 'mosinportfolio_location' ),
 		)
 	);
 }
@@ -226,14 +227,14 @@ function mosinportfolio_contact_info() {
 /**
  * The main call to action (header pill, menu and footer).
  *
- * URL order: theme mod URL, the page with the slug "contact", then /contact/.
+ * URL order: the Customizer URL, the page with the slug "contact", then /contact/.
  * Filter with 'mosinportfolio_cta'.
  *
  * @return array{label:string,url:string}
  */
 function mosinportfolio_cta() {
-	$label = trim( (string) get_theme_mod( 'mosinportfolio_cta_label', '' ) );
-	$url   = (string) get_theme_mod( 'mosinportfolio_cta_url', '' );
+	$label = trim( (string) mosinportfolio_option( 'mosinportfolio_cta_label' ) );
+	$url   = (string) mosinportfolio_option( 'mosinportfolio_cta_url' );
 
 	if ( ! $url ) {
 		$contact = get_page_by_path( 'contact' );
@@ -257,8 +258,8 @@ function mosinportfolio_cta() {
  * @return string
  */
 function mosinportfolio_availability() {
-	$on    = (bool) get_theme_mod( 'mosinportfolio_available', true );
-	$label = trim( (string) get_theme_mod( 'mosinportfolio_available_label', '' ) );
+	$on    = (bool) mosinportfolio_option( 'mosinportfolio_available' );
+	$label = trim( (string) mosinportfolio_option( 'mosinportfolio_available_label' ) );
 	$text  = $on ? ( '' !== $label ? $label : __( 'Available for work', 'mosinportfolio' ) ) : '';
 	return (string) apply_filters( 'mosinportfolio_availability', $text );
 }
@@ -295,5 +296,109 @@ function mosinportfolio_cta_pair( $size = 'md', $class = '' ) {
 		esc_url( $cta['url'] ),
 		mosinportfolio_get_icon( 'arrow-right' ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG.
 		esc_html( $cta['label'] )
+	);
+}
+
+/**
+ * Social profiles from the Customizer, in display order. Empty ones are left out.
+ *
+ * Filter with 'mosinportfolio_social_links'.
+ *
+ * @return array[] Each array( 'network' => icon name, 'label' => string, 'url' => string ).
+ */
+function mosinportfolio_social_links() {
+	$links = array();
+	foreach ( mosinportfolio_social_networks() as $network => $label ) {
+		$url = (string) mosinportfolio_option( 'mosinportfolio_social_' . $network );
+		if ( '' !== $url ) {
+			$links[] = array(
+				'network' => $network,
+				'label'   => $label,
+				'url'     => $url,
+			);
+		}
+	}
+	return apply_filters( 'mosinportfolio_social_links', $links );
+}
+
+/**
+ * Whether there are social links to show (a Social Links menu or Customizer URLs).
+ *
+ * @return bool
+ */
+function mosinportfolio_has_social() {
+	return has_nav_menu( 'social' ) || (bool) mosinportfolio_social_links();
+}
+
+/**
+ * Output the social links: the menu in the "social" location when one is
+ * assigned, otherwise the Customizer profiles, with the same markup.
+ *
+ * @param string $variant social|social-text|plain.
+ */
+function mosinportfolio_social_nav( $variant = 'social' ) {
+	if ( has_nav_menu( 'social' ) ) {
+		mosinportfolio_nav_menu( 'social', $variant );
+		return;
+	}
+
+	$links = mosinportfolio_social_links();
+	if ( ! $links ) {
+		return;
+	}
+
+	// Feed the profiles through the theme walker as menu-item lookalikes.
+	$items = array();
+	foreach ( $links as $i => $link ) {
+		$items[] = (object) array(
+			'ID'               => -1 - $i,
+			'db_id'            => -1 - $i,
+			'menu_item_parent' => 0,
+			'object_id'        => 0,
+			'object'           => 'custom',
+			'type'             => 'custom',
+			'title'            => $link['label'],
+			'url'              => $link['url'],
+			'target'           => '',
+			'attr_title'       => '',
+			'xfn'              => 'me',
+			'classes'          => array( 'menu-item', 'menu-item-type-custom', 'menu-item--' . $link['network'] ),
+			'current'          => false,
+		);
+	}
+	$args = (object) array(
+		'mosinportfolio_variant' => $variant,
+		'walker'                 => new MosinPortfolio_Walker_Nav(),
+		'item_spacing'           => 'discard',
+		'before'                 => '',
+		'after'                  => '',
+		'link_before'            => '',
+		'link_after'             => '',
+	);
+
+	printf(
+		'<ul class="menu menu--%1$s">%2$s</ul>',
+		esc_attr( $variant ),
+		walk_nav_menu_tree( $items, 1, $args ) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the walker.
+	);
+}
+
+/**
+ * The CV download, if a file is set in the Customizer.
+ *
+ * @return array{url:string,label:string,size:string}|null
+ */
+function mosinportfolio_cv() {
+	$id  = absint( mosinportfolio_option( 'mosinportfolio_cv' ) );
+	$url = $id ? wp_get_attachment_url( $id ) : '';
+	if ( ! $url ) {
+		return null;
+	}
+	$label = trim( (string) mosinportfolio_option( 'mosinportfolio_cv_label' ) );
+	$file  = get_attached_file( $id );
+	return array(
+		'url'   => $url,
+		'label' => '' !== $label ? $label : __( 'Download CV', 'mosinportfolio' ),
+		'size'  => ( $file && file_exists( $file ) ) ? size_format( filesize( $file ) ) : '',
 	);
 }

@@ -34,9 +34,9 @@ $mosinportfolio_contact = mosinportfolio_contact_info();
 
 		<div class="site-header__meta">
 			<?php mosinportfolio_availability_badge( 'site-header__status' ); ?>
-			<?php if ( has_nav_menu( 'social' ) ) : ?>
+			<?php if ( mosinportfolio_has_social() ) : ?>
 				<nav class="site-header__social" aria-label="<?php esc_attr_e( 'Social links', 'mosinportfolio' ); ?>">
-					<?php mosinportfolio_nav_menu( 'social', 'social-text' ); ?>
+					<?php mosinportfolio_social_nav( 'social-text' ); ?>
 				</nav>
 			<?php endif; ?>
 			<?php if ( $mosinportfolio_contact['email'] ) : ?>
@@ -84,9 +84,9 @@ $mosinportfolio_contact = mosinportfolio_contact_info();
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>
-			<?php if ( has_nav_menu( 'social' ) ) : ?>
+			<?php if ( mosinportfolio_has_social() ) : ?>
 				<nav aria-label="<?php esc_attr_e( 'Social links', 'mosinportfolio' ); ?>">
-					<?php mosinportfolio_nav_menu( 'social', 'social' ); ?>
+					<?php mosinportfolio_social_nav( 'social' ); ?>
 				</nav>
 			<?php endif; ?>
 			<?php mosinportfolio_cta_pair( 'lg' ); ?>

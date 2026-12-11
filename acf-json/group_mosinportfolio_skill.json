@@ -1,0 +1,118 @@
+{
+	"key": "group_mosinportfolio_skill",
+	"title": "Skill details",
+	"fields": [
+		{
+			"key": "field_mp_skill_group",
+			"label": "Group",
+			"name": "skill_group",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"frontend": "Frontend",
+				"backend": "Backend",
+				"cms": "CMS & e-commerce",
+				"design": "Design",
+				"tools": "Tools & workflow"
+			},
+			"default_value": "frontend",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 0,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_mp_skill_level",
+			"label": "Level",
+			"name": "skill_level",
+			"aria-label": "",
+			"type": "number",
+			"instructions": "Optional. Shown as a bar on the About page; empty hides the bar.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"min": 0,
+			"max": 100,
+			"placeholder": "",
+			"step": 5,
+			"prepend": "",
+			"append": "%"
+		},
+		{
+			"key": "field_mp_skill_order",
+			"label": "Order",
+			"name": "skill_order",
+			"aria-label": "",
+			"type": "number",
+			"instructions": "Lower numbers come first within a group.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"default_value": 0,
+			"min": "",
+			"max": "",
+			"placeholder": "",
+			"step": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_skill_marquee",
+			"label": "Marquee",
+			"name": "skill_marquee",
+			"aria-label": "",
+			"type": "true_false",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "",
+				"class": "",
+				"id": ""
+			},
+			"message": "Show in the home page skills marquee",
+			"default_value": 1,
+			"ui": 1,
+			"ui_on_text": "",
+			"ui_off_text": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "taxonomy",
+				"operator": "==",
+				"value": "skill"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

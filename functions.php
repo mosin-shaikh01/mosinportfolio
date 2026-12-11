@@ -19,6 +19,12 @@ define( 'MOSINPORTFOLIO_URI', get_template_directory_uri() );
 $mosinportfolio_includes = array(
 	'setup',
 	'enqueue',
+	'acf-helpers',
+	'acf',
+	'admin-notices',
+	'post-types',
+	'content',
+	'customizer',
 	'template-tags',
 	'walker-nav',
 	'widgets',

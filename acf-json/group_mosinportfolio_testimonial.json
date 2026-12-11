@@ -1,0 +1,108 @@
+{
+	"key": "group_mosinportfolio_testimonial",
+	"title": "Testimonial details",
+	"fields": [
+		{
+			"key": "field_mp_testimonial_role",
+			"label": "Role",
+			"name": "testimonial_role",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "Founder",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_testimonial_company",
+			"label": "Company",
+			"name": "testimonial_company",
+			"aria-label": "",
+			"type": "text",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"placeholder": "",
+			"prepend": "",
+			"append": ""
+		},
+		{
+			"key": "field_mp_testimonial_url",
+			"label": "Link",
+			"name": "testimonial_url",
+			"aria-label": "",
+			"type": "url",
+			"instructions": "Optional: the client’s LinkedIn or website.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"placeholder": "https://"
+		},
+		{
+			"key": "field_mp_testimonial_project",
+			"label": "Project",
+			"name": "testimonial_project",
+			"aria-label": "",
+			"type": "post_object",
+			"instructions": "Optional: show this quote on that case study.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "50",
+				"class": "",
+				"id": ""
+			},
+			"post_type": [
+				"project"
+			],
+			"post_status": "",
+			"taxonomy": "",
+			"return_format": "id",
+			"multiple": 0,
+			"allow_null": 1,
+			"bidirectional": 0,
+			"ui": 1,
+			"bidirectional_target": []
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "testimonial"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "acf_after_title",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

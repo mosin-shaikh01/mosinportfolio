@@ -1,0 +1,78 @@
+{
+	"key": "group_mosinportfolio_service",
+	"title": "Service details",
+	"fields": [
+		{
+			"key": "field_mp_service_icon",
+			"label": "Icon",
+			"name": "service_icon",
+			"aria-label": "",
+			"type": "select",
+			"instructions": "",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "34",
+				"class": "",
+				"id": ""
+			},
+			"choices": {
+				"code": "Code",
+				"palette": "Palette",
+				"rocket": "Rocket",
+				"chart": "Chart",
+				"globe": "Globe",
+				"sparkle": "Sparkle",
+				"search": "Search",
+				"link": "Link",
+				"phone": "Phone"
+			},
+			"default_value": "code",
+			"return_format": "value",
+			"multiple": 0,
+			"allow_null": 0,
+			"ui": 0,
+			"ajax": 0,
+			"placeholder": ""
+		},
+		{
+			"key": "field_mp_service_deliverables",
+			"label": "What’s included",
+			"name": "service_deliverables",
+			"aria-label": "",
+			"type": "textarea",
+			"instructions": "One item per line.",
+			"required": 0,
+			"conditional_logic": 0,
+			"wrapper": {
+				"width": "66",
+				"class": "",
+				"id": ""
+			},
+			"default_value": "",
+			"maxlength": "",
+			"rows": 5,
+			"placeholder": "",
+			"new_lines": ""
+		}
+	],
+	"location": [
+		[
+			{
+				"param": "post_type",
+				"operator": "==",
+				"value": "service"
+			}
+		]
+	],
+	"menu_order": 0,
+	"position": "normal",
+	"style": "default",
+	"label_placement": "top",
+	"instruction_placement": "label",
+	"hide_on_screen": "",
+	"active": true,
+	"description": "",
+	"show_in_rest": 0,
+	"modified": 1765411200
+}

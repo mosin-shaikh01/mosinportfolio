@@ -61,16 +61,19 @@ class MosinPortfolio_Walker_Nav extends Walker_Nav_Menu {
 		$item    = $data_object;
 		$variant = $this->variant( $args );
 
-		$classes   = empty( $item->classes ) ? array() : (array) $item->classes;
-		$classes[] = 'menu-item-' . $item->ID;
+		$classes = empty( $item->classes ) ? array() : (array) $item->classes;
+		$real    = (int) $item->ID > 0; // Items from mosinportfolio_social_nav() have no real ID.
+		if ( $real ) {
+			$classes[] = 'menu-item-' . $item->ID;
+		}
 		$classes   = apply_filters( 'nav_menu_css_class', array_filter( $classes ), $item, $args, $depth );
 		$has_kids  = in_array( 'menu-item-has-children', $classes, true );
 
-		$li_id = apply_filters( 'nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth );
+		$li_id = $real ? apply_filters( 'nav_menu_item_id', 'menu-item-' . $item->ID, $item, $args, $depth ) : '';
 
 		$output .= sprintf(
-			'<li id="%1$s" class="%2$s">',
-			esc_attr( $li_id ),
+			'<li%1$s class="%2$s">',
+			$li_id ? ' id="' . esc_attr( $li_id ) . '"' : '',
 			esc_attr( implode( ' ', $classes ) )
 		);
 
