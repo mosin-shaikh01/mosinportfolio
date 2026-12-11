@@ -1,9 +1,9 @@
 <?php
 /**
- * Home: featured projects. A row that is pinned and scrolled sideways on
- * desktop (motion.js, [data-horizontal]) and a swipeable scroll-snap row
- * everywhere else. Falls back to the latest projects when fewer than three are
- * marked "Featured".
+ * Home: case studies. Featured projects as large cards that stick under the
+ * header and stack on top of each other while scrolling (CSS position:sticky);
+ * motion.js ([data-stack]) shrinks and dims each card as the next one covers it.
+ * Falls back to the latest projects when fewer than three are marked "Featured".
  *
  * @package MosinPortfolio
  */
@@ -24,51 +24,78 @@ if ( ! $mosinportfolio_projects ) {
 }
 $mosinportfolio_archive = get_post_type_archive_link( 'project' );
 ?>
-<section class="home-projects" id="home-projects" aria-labelledby="home-projects-title" data-horizontal>
-	<div class="home-projects__pin">
-		<div class="container container--wide">
-			<div class="section-head section-head--split home-projects__head">
-				<p class="eyebrow" data-reveal><?php esc_html_e( 'Selected work', 'mosinportfolio' ); ?></p>
-				<h2 class="section-head__title" id="home-projects-title" data-split>
-					<?php echo mosinportfolio_accent_text( __( 'Projects I’m *proud* of', 'mosinportfolio' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-				</h2>
-				<div class="section-head__aside" data-reveal>
-					<p class="section-head__lede"><?php esc_html_e( 'Custom themes, stores and interactive sites, each built by hand from the first line of code.', 'mosinportfolio' ); ?></p>
-				</div>
+<section class="section home-cases" id="home-projects" aria-labelledby="home-projects-title">
+	<div class="container">
+		<div class="home-cases__head">
+			<div class="home-cases__heading">
+				<p class="eyebrow eyebrow--num" data-reveal><?php mosinportfolio_home_eyebrow( __( 'Featured work', 'mosinportfolio' ) ); ?></p>
+				<h2 class="home-cases__title" id="home-projects-title" data-split="chars"><?php esc_html_e( 'Case studies', 'mosinportfolio' ); ?></h2>
 			</div>
-		</div>
-
-		<div class="home-projects__viewport" data-lenis-prevent-horizontal>
-			<ul class="home-projects__track list-reset" data-horizontal-track>
-				<?php
-				global $post;
-				foreach ( $mosinportfolio_projects as $mosinportfolio_n => $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- restored below.
-					setup_postdata( $post );
+			<?php if ( $mosinportfolio_archive ) : ?>
+				<div data-reveal>
+					<?php
+					mosinportfolio_cta_pair(
+						'md',
+						'',
+						array(
+							'label' => __( 'All projects', 'mosinportfolio' ),
+							'url'   => $mosinportfolio_archive,
+						)
+					);
 					?>
-					<li class="home-projects__item">
-						<?php
-						get_template_part(
-							'template-parts/cards/project-card',
-							null,
-							array(
-								'num'   => $mosinportfolio_n + 1,
-								'sizes' => '(min-width: 60em) 50vw, 85vw',
-							)
-						);
-						?>
-					</li>
-				<?php endforeach; ?>
-				<?php wp_reset_postdata(); ?>
-
-				<?php if ( $mosinportfolio_archive ) : ?>
-					<li class="home-projects__item home-projects__item--more">
-						<a class="home-projects__more" href="<?php echo esc_url( $mosinportfolio_archive ); ?>" data-cursor="<?php esc_attr_e( 'Open', 'mosinportfolio' ); ?>">
-							<span class="home-projects__more-label"><?php esc_html_e( 'See all', 'mosinportfolio' ); ?> <span class="text-gradient"><?php esc_html_e( 'projects', 'mosinportfolio' ); ?></span></span>
-							<span class="home-projects__orb" aria-hidden="true"><?php mosinportfolio_icon( 'arrow-up-right' ); ?></span>
-						</a>
-					</li>
-				<?php endif; ?>
-			</ul>
+				</div>
+			<?php endif; ?>
 		</div>
+
+		<ol class="case-stack list-reset" data-stack>
+			<?php
+			foreach ( $mosinportfolio_projects as $mosinportfolio_n => $mosinportfolio_project ) :
+				$mosinportfolio_m     = mosinportfolio_project_meta( $mosinportfolio_project );
+				$mosinportfolio_text  = '' !== $mosinportfolio_m['tagline'] ? $mosinportfolio_m['tagline'] : wp_trim_words( get_the_excerpt( $mosinportfolio_project ), 28 );
+				$mosinportfolio_cats  = array_filter( array_merge( array_slice( wp_list_pluck( $mosinportfolio_m['types'], 'name' ), 0, 1 ), array_slice( $mosinportfolio_m['stack'], 0, 1 ) ) );
+				$mosinportfolio_link  = get_permalink( $mosinportfolio_project );
+				$mosinportfolio_style = '--i:' . (int) $mosinportfolio_n . ( $mosinportfolio_m['accent'] ? ';--accent:' . $mosinportfolio_m['accent'] : '' );
+				?>
+				<li class="case-stack__item" style="<?php echo esc_attr( $mosinportfolio_style ); ?>">
+					<article class="case-card">
+						<div class="case-card__media" data-cursor="<?php esc_attr_e( 'View', 'mosinportfolio' ); ?>">
+							<?php
+							if ( has_post_thumbnail( $mosinportfolio_project ) ) {
+								echo get_the_post_thumbnail(
+									$mosinportfolio_project,
+									'mosinportfolio-wide',
+									array(
+										'sizes'   => '(min-width: 60em) 640px, 92vw',
+										'alt'     => '',
+										'loading' => 0 === $mosinportfolio_n ? 'eager' : 'lazy',
+									)
+								);
+							} else {
+								echo '<span class="case-card__placeholder"></span>';
+							}
+							?>
+							<span class="case-card__num" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $mosinportfolio_n + 1 ) ); ?></span>
+						</div>
+
+						<div class="case-card__body">
+							<?php if ( $mosinportfolio_m['year'] ) : ?>
+								<span class="case-card__year"><?php echo esc_html( $mosinportfolio_m['year'] ); ?></span>
+							<?php endif; ?>
+							<h3 class="case-card__title"><a href="<?php echo esc_url( $mosinportfolio_link ); ?>"><?php echo esc_html( get_the_title( $mosinportfolio_project ) ); ?></a></h3>
+							<?php if ( $mosinportfolio_cats ) : ?>
+								<p class="case-card__cats"><?php echo esc_html( implode( ' · ', $mosinportfolio_cats ) ); ?></p>
+							<?php endif; ?>
+							<?php if ( '' !== $mosinportfolio_text ) : ?>
+								<p class="case-card__text"><?php echo esc_html( $mosinportfolio_text ); ?></p>
+							<?php endif; ?>
+							<span class="case-card__cta" aria-hidden="true">
+								<span class="case-card__orb"><?php mosinportfolio_icon( 'arrow-up-right' ); ?></span>
+								<?php esc_html_e( 'View case study', 'mosinportfolio' ); ?>
+							</span>
+						</div>
+					</article>
+				</li>
+			<?php endforeach; ?>
+		</ol>
 	</div>
 </section>

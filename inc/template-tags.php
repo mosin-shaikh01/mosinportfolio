@@ -284,11 +284,12 @@ function mosinportfolio_availability_badge( $class = '' ) {
 /**
  * Echo the main call to action as a round arrow button joined to an amber pill.
  *
- * @param string $size  sm|md|lg.
- * @param string $class Extra class on the wrapper.
+ * @param string     $size  sm|md|lg.
+ * @param string     $class Extra class on the wrapper.
+ * @param array|null $link  Optional array( 'label', 'url' ) instead of the main call to action.
  */
-function mosinportfolio_cta_pair( $size = 'md', $class = '' ) {
-	$cta = mosinportfolio_cta();
+function mosinportfolio_cta_pair( $size = 'md', $class = '', $link = null ) {
+	$cta = is_array( $link ) ? wp_parse_args( $link, mosinportfolio_cta() ) : mosinportfolio_cta();
 	printf(
 		'<a class="cta-pair cta-pair--%1$s%2$s" href="%3$s" data-magnetic><span class="cta-pair__orb" aria-hidden="true">%4$s</span><span class="cta-pair__label">%5$s</span></a>',
 		esc_attr( $size ),

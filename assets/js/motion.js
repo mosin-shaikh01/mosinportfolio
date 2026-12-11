@@ -22,6 +22,8 @@
  *   data-scrub-line="x|y"                               line draws in with the scroll; with
  *                                                       "y", [data-scrub-step] items in its
  *                                                       [data-scrub-root] get .is-reached
+ *   data-stack                                          sticky card list: each card shrinks
+ *                                                       and dims as the next one covers it
  *   data-clip="up|down|left|right"                      image frame wipes open (clip-path);
  *                                                       its <img> settles from a zoom
  *
@@ -557,6 +559,44 @@
 		});
 	}
 
+	/*
+	 * [data-stack]: a list of sticky cards (CSS position:sticky, >= 48em). While
+	 * the next item slides over a card, that card scales down a little and dims,
+	 * so the cards read as a pile. The last card stays as it is.
+	 */
+	function initStacks() {
+		if (!ScrollTrigger) {
+			return;
+		}
+		var mm = gsap.matchMedia();
+		mm.add('(min-width: 48em)', function () {
+			gsap.utils.toArray('[data-stack]').forEach(function (list) {
+				var items = gsap.utils.toArray(list.children);
+				items.forEach(function (item, i) {
+					var next = items[i + 1];
+					var card = item.firstElementChild;
+					if (!next || !card) {
+						return;
+					}
+					gsap.to(card, {
+						scale: 1 - (items.length - i) * 0.025,
+						filter: 'brightness(0.78)',
+						ease: 'none',
+						scrollTrigger: {
+							trigger: next,
+							start: 'top bottom',
+							end: function () {
+								return 'top ' + (parseFloat(getComputedStyle(next).top) || 0) + 'px';
+							},
+							scrub: true,
+							invalidateOnRefresh: true
+						}
+					});
+				});
+			});
+		});
+	}
+
 	/* =========================================================
 	   Boot
 	   ========================================================= */
@@ -580,6 +620,7 @@
 			safe('reveals', initReveals);
 			safe('clips', initClips);
 			safe('scrub-lines', initScrubLines);
+			safe('stacks', initStacks);
 			safe('splits', initSplits);
 			safe('parallax', initParallax);
 			safe('counters', initCounters);

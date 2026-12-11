@@ -131,6 +131,24 @@ function mosinportfolio_accent_text( $text, $class = 'text-gradient' ) {
 }
 
 /**
+ * Echo a section eyebrow numbered in page order: "(01) About me", "(02) …".
+ *
+ * Each call takes the next number, so the numbers follow the section order
+ * whatever mosinportfolio_home_sections() returns.
+ *
+ * @param string $label Eyebrow text.
+ */
+function mosinportfolio_home_eyebrow( $label ) {
+	static $n = 0;
+	++$n;
+	printf(
+		'<span class="eyebrow__num">(%1$s)</span> %2$s',
+		esc_html( sprintf( '%02d', $n ) ),
+		esc_html( $label )
+	);
+}
+
+/**
  * The page that lists the blog posts, or '' when posts are on the front page.
  *
  * @return string
