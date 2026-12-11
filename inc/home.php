@@ -35,6 +35,8 @@ function mosinportfolio_home_defaults( $defaults ) {
 	return array_merge(
 		$defaults,
 		array(
+			'mosinportfolio_home_name'        => __( 'Mosin', 'mosinportfolio' ),
+			'mosinportfolio_home_tags'        => __( 'WordPress · WooCommerce · Motion', 'mosinportfolio' ),
 			'mosinportfolio_home_eyebrow'     => __( 'Hi, I’m Mosin Shaikh', 'mosinportfolio' ),
 			'mosinportfolio_home_title'       => __( 'WordPress developer building *fast, custom* websites.', 'mosinportfolio' ),
 			'mosinportfolio_home_text'        => __( 'I design and build custom WordPress themes and WooCommerce stores that load fast, move smoothly and stay easy to edit.', 'mosinportfolio' ),
@@ -63,9 +65,11 @@ function mosinportfolio_home_customize_register( $wp_customize ) {
 	);
 
 	$text_fields = array(
-		'mosinportfolio_home_eyebrow'     => array( __( 'Hero: greeting', 'mosinportfolio' ), 'text' ),
-		'mosinportfolio_home_title'       => array( __( 'Hero: headline', 'mosinportfolio' ), 'textarea' ),
-		'mosinportfolio_home_text'        => array( __( 'Hero: intro', 'mosinportfolio' ), 'textarea' ),
+		'mosinportfolio_home_name'        => array( __( 'Hero: big name (one short word reads best)', 'mosinportfolio' ), 'text' ),
+		'mosinportfolio_home_tags'        => array( __( 'Hero: services line at the top', 'mosinportfolio' ), 'text' ),
+		'mosinportfolio_home_eyebrow'     => array( __( 'Hero: greeting (bottom left)', 'mosinportfolio' ), 'text' ),
+		'mosinportfolio_home_text'        => array( __( 'Hero: intro (bottom left)', 'mosinportfolio' ), 'textarea' ),
+		'mosinportfolio_home_title'       => array( __( 'Hero: statement (bottom right)', 'mosinportfolio' ), 'textarea' ),
 		'mosinportfolio_home_about_title' => array( __( 'About: heading', 'mosinportfolio' ), 'text' ),
 		'mosinportfolio_home_about_text'  => array( __( 'About: short bio', 'mosinportfolio' ), 'textarea' ),
 	);
@@ -95,7 +99,7 @@ function mosinportfolio_home_customize_register( $wp_customize ) {
 			'mosinportfolio_home_portrait',
 			array(
 				'label'       => __( 'Portrait', 'mosinportfolio' ),
-				'description' => __( 'A photo for the hero (portrait, about 4:5). Without one, the logo mark is shown.', 'mosinportfolio' ),
+				'description' => __( 'A photo (portrait, about 4:5) shown as the middle card of the hero fan, in front of your featured projects.', 'mosinportfolio' ),
 				'section'     => 'mosinportfolio_home',
 				'mime_type'   => 'image',
 				'priority'    => 35,
